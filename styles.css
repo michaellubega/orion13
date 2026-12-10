@@ -864,11 +864,19 @@ h3 {
         position: relative;
         z-index: 1002;
         color: #fff;
-        background: rgba(37, 99, 235, 0.12);
-        border-radius: 10px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
         flex-shrink: 0;
     }
     .hamburger span { background: #fff; }
+    .logo-name {
+        display: block !important;
+        color: #fff !important;
+        visibility: visible;
+        opacity: 1;
+    }
 }
 .back-to-top {
     z-index: 1100;
