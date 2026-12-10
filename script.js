@@ -408,3 +408,23 @@ var HUGGING_FACE_TOKEN = typeof window.HF_TOKEN !== 'undefined' ? window.HF_TOKE
         if (e.key === 'Enter') { e.preventDefault(); send(); }
     });
 })();
+
+
+// Timed WhatsApp prompt: show for 5 seconds, alternating with Back to Top.
+(function () {
+    const whatsapp = document.querySelector('.whatsapp-float');
+    const backToTop = document.querySelector('.back-to-top');
+    if (!whatsapp || !backToTop) return;
+
+    function showWhatsAppPrompt() {
+        whatsapp.classList.add('is-visible');
+        backToTop.classList.add('is-paused');
+        window.setTimeout(() => {
+            whatsapp.classList.remove('is-visible');
+            backToTop.classList.remove('is-paused');
+        }, 5000);
+    }
+
+    // First prompt appears shortly after the page is ready.
+    window.setTimeout(showWhatsAppPrompt, 1200);
+})();
