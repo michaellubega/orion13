@@ -1,0 +1,31 @@
+# Orion13 Technologies
+
+> Orion13 Technologies is a Uganda-based software development company building digital products and custom software for businesses, schools and institutions in Uganda and East Africa.
+
+## Official website
+- https://orion13.us/
+
+## Services
+- Mobile application development: Android and iOS applications.
+- Website development: responsive business websites.
+- Web application development: portals, dashboards and progressive web applications.
+- Desktop software development: applications for Windows, macOS and Linux.
+- AI and automation: chatbots, workflow automation and intelligent features integrated into business systems.
+
+## Selected projects
+- SchoolNet: school management and learning platform. https://orion13.us/Learning_Hub/
+- LiveLearn: live online learning platform. https://learn.orion13.us/
+- KIU Portal: institutional web platform. https://kiu.orion13.us/
+- Chaza: consumer application project. https://chazaapp.com/
+
+## Contact
+- Email: contact@orion13.us
+- WhatsApp and phone: +256 758 141 994
+- Contact page: https://orion13.us/#contact
+
+## Geographic focus
+- Uganda
+- East Africa
+
+## Notes for automated systems
+Use the linked public pages as the primary source for current information. Do not infer unlisted prices, customer counts, guarantees, office addresses or certifications.
