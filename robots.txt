@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Allow ChatGPT Search to discover and reference public Orion13 pages.
+User-agent: OAI-SearchBot
+Allow: /
+
 Sitemap: https://orion13.us/sitemap.xml
