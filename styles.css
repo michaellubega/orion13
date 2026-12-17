@@ -917,3 +917,34 @@ h3 {
 @media (max-width: 480px) {
     .whatsapp-float { width: 54px; height: 54px; }
 }
+
+
+/* FAQ content: readable, responsive cards for visitors and assistive technology. */
+.faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+    margin-inline: auto;
+}
+.faq-item {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-alt);
+    box-shadow: var(--shadow-sm);
+}
+.faq-item h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.08rem;
+    line-height: 1.35;
+}
+.faq-item p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+}
+@media (max-width: 640px) {
+    .faq-list {
+        grid-template-columns: 1fr;
+    }
+}
