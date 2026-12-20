@@ -38,8 +38,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: tools-source/package.json
 
       - name: Install tools dependencies
         working-directory: tools-source
@@ -62,6 +60,7 @@ jobs:
             --exclude='.firebaserc' \\
             --exclude='.gitignore' \\
             --exclude='site.zip' \\
+            --exclude='tools-source' \\
             --exclude='Learning_Hub/index.zip' \\
             ./ _site/
           mkdir -p _site/tools
