@@ -27,7 +27,7 @@ jobs:
       - name: Checkout Orion13 website
         uses: actions/checkout@v4
 
-      # Always build from the current tools main branch so SEO metadata and new utilities stay in sync.
+      # Always build from the current tools main branch so SEO metadata, ad integrations and utilities stay in sync.
       - name: Checkout Orion13 Tools
         uses: actions/checkout@v4
         with:
