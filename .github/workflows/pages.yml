@@ -52,16 +52,7 @@ jobs:
       - name: Prepare website
         run: |
           mkdir -p _site
-          rsync -a \\
-            --exclude='.git' \\
-            --exclude='.github' \\
-            --exclude='hosting' \\
-            --exclude='firebase.json' \\
-            --exclude='.firebaserc' \\
-            --exclude='.gitignore' \\
-            --exclude='site.zip' \\
-            --exclude='tools-source' \\
-            --exclude='Learning_Hub/index.zip' \\
+          rsync -a --exclude='.git' --exclude='.github' --exclude='hosting' --exclude='firebase.json' --exclude='.firebaserc' --exclude='.gitignore' --exclude='site.zip' --exclude='tools-source' --exclude='Learning_Hub/index.zip' ./ _site/
             ./ _site/
           mkdir -p _site/tools
           cp -a tools-source/out/. _site/tools/
