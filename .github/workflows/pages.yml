@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Also pick up updates published to the separate Orion13 Tools repo.
+    - cron: "23 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,22 +24,50 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout Orion13 website
         uses: actions/checkout@v4
 
-      - name: Prepare site
+      - name: Checkout Orion13 Tools
+        uses: actions/checkout@v4
+        with:
+          repository: michaellubega/orion13tools
+          ref: main
+          path: tools-source
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools-source/package.json
+
+      - name: Install tools dependencies
+        working-directory: tools-source
+        run: npm install
+
+      - name: Build tools for /tools/
+        working-directory: tools-source
+        env:
+          NEXT_PUBLIC_BASE_PATH: /tools
+        run: npm run build
+
+      - name: Prepare website
         run: |
           mkdir -p _site
-          rsync -a \
-            --exclude='.git' \
-            --exclude='.github' \
-            --exclude='hosting' \
-            --exclude='firebase.json' \
-            --exclude='.firebaserc' \
-            --exclude='.gitignore' \
-            --exclude='site.zip' \
-            --exclude='Learning_Hub/index.zip' \
+          rsync -a \\
+            --exclude='.git' \\
+            --exclude='.github' \\
+            --exclude='hosting' \\
+            --exclude='firebase.json' \\
+            --exclude='.firebaserc' \\
+            --exclude='.gitignore' \\
+            --exclude='site.zip' \\
+            --exclude='Learning_Hub/index.zip' \\
             ./ _site/
+          mkdir -p _site/tools
+          cp -a tools-source/out/. _site/tools/
+          touch _site/.nojekyll
+          rm -rf _site/tools-source
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
