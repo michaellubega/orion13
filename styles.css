@@ -858,22 +858,26 @@ h3 {
 
 /* Mobile navigation visibility and alternating floating actions */
 @media (max-width: 768px) {
+    .navbar {
+        background: rgba(248, 250, 252, 0.98);
+        box-shadow: var(--shadow-sm);
+    }
     .navbar-inner { position: relative; }
     .hamburger {
         display: flex !important;
         position: relative;
         z-index: 1002;
-        color: #fff;
+        color: var(--text);
         background: transparent;
         border: 0;
         border-radius: 0;
         box-shadow: none;
         flex-shrink: 0;
     }
-    .hamburger span { background: #fff; }
+    .hamburger span { background: var(--text); }
     .logo-name {
         display: block !important;
-        color: #fff !important;
+        color: var(--text) !important;
         visibility: visible;
         opacity: 1;
     }
