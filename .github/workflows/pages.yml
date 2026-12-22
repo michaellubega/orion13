@@ -56,6 +56,9 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' --exclude='hosting' --exclude='firebase.json' --exclude='.firebaserc' --exclude='.gitignore' --exclude='site.zip' --exclude='tools-source' --exclude='Learning_Hub/index.zip' ./ _site/
           mkdir -p _site/tools
           cp -a tools-source/out/. _site/tools/
+          # Publish the standalone Kabox landing page at /kabox/.
+          mkdir -p _site/kabox
+          cp -a hosting/kabox/. _site/kabox/
           # Publish each utility at /tools/<slug>/ instead of /tools/tools/<slug>/.
           for tool_dir in tools-source/out/tools/*; do
             if [ -d "$tool_dir" ]; then cp -a "$tool_dir" _site/tools/; fi
