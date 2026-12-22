@@ -103,6 +103,14 @@ h3 {
     box-shadow: var(--shadow-sm);
 }
 
+/* Keep the Orion13 wordmark visible in both navbar states. */
+.navbar .logo-name,
+.navbar.scrolled .logo-name {
+    color: #0f172a !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
 .navbar-inner {
     display: flex;
     align-items: center;
