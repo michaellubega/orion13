@@ -57,14 +57,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 const navbar = document.querySelector('.navbar');
 function onNavScroll() {
     if (!navbar) return;
-    const currentScroll = window.pageYOffset;
-    if (currentScroll > 100) {
-        navbar.style.background = 'rgba(10, 14, 39, 0.98)';
-        navbar.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.5)';
-    } else {
-        navbar.style.background = 'rgba(10, 14, 39, 0.95)';
-        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)';
-    }
+    // Keep the navbar palette in CSS so the brand text and background
+    // always retain readable contrast on mobile and desktop.
+    navbar.classList.toggle('scrolled', window.pageYOffset > 100);
 }
 window.addEventListener('scroll', throttle(onNavScroll, 100), { passive: true });
 
