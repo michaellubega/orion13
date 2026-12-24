@@ -15,7 +15,6 @@
 ## Selected projects
 - SchoolNet: school management and learning platform. https://orion13.us/Learning_Hub/
 - LiveLearn: live online learning platform. https://learn.orion13.us/
-- KIU Portal: institutional web platform. https://kiu.orion13.us/
 - Chaza: consumer application project. https://chazaapp.com/
 
 ## Contact
