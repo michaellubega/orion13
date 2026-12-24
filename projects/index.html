@@ -47,14 +47,12 @@
 .action:hover{gap:14px}
 .filter:hover{transform:translateY(-2px);border-color:var(--accent)}
 .dock a:hover{transform:translateY(-2px)}
-.reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .75s cubic-bezier(.2,.75,.25,1),transform .75s cubic-bezier(.2,.75,.25,1)}
-.reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
 .case .detail{transition:transform .4s ease,border-color .4s ease}
 .case:hover .detail{transform:translateY(-2px)}
 .cta{position:relative;overflow:hidden}
 .cta::after{content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(231,222,211,.12);border-radius:50%;right:-100px;top:-190px;box-shadow:0 0 0 35px rgba(231,222,211,.025),0 0 0 70px rgba(231,222,211,.02);pointer-events:none}
 .cta-inner{position:relative;z-index:1}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
 
 
 /* Liquid-glass surfaces: translucent layers, soft refraction and specular edges */
@@ -98,13 +96,10 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(255,255,255,.95),transpar
 .dock{background:rgba(24,25,27,.58)!important;backdrop-filter:blur(34px) saturate(220%)!important;-webkit-backdrop-filter:blur(34px) saturate(220%)!important;border:1px solid rgba(255,255,255,.38)!important;box-shadow:0 18px 48px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.32)!important}
 .action.outline,.cta-actions .secondary{background:rgba(255,255,255,.36)!important;backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.82)!important;box-shadow:inset 0 1px 0 white,0 8px 24px rgba(29,30,32,.07)}
 .quote,.action:not(.outline),.cta-actions .primary{background:linear-gradient(135deg,rgba(219,238,255,.96),rgba(219,238,255,.96))!important;border:1px solid rgba(255,255,255,.46);box-shadow:0 10px 26px rgba(219,238,255,.24),inset 0 1px 0 rgba(255,255,255,.48)}
-.o13-scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:100;background:linear-gradient(90deg,#dbeeff,#dbeeff);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(219,238,255,.45);pointer-events:none}
-.reveal{opacity:0;transform:translate3d(0,54px,0) scale(.975);filter:blur(7px);transition:opacity .9s cubic-bezier(.2,.75,.25,1),transform .9s cubic-bezier(.2,.75,.25,1),filter .9s cubic-bezier(.2,.75,.25,1);will-change:opacity,transform,filter}
-.reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
 .case .case-intro,.case .details{transition:background .5s ease}
 .case:hover{transform:translateY(-7px) scale(1.006);box-shadow:0 28px 70px rgba(34,27,23,.16),inset 0 1px 0 white}
 @media(max-width:800px){.case{margin:12px;border-radius:22px}.hero{background-size:auto,auto,36px 36px,36px 36px}}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;will-change:auto}.o13-scroll-progress{display:none}}
+
 
 
 /* Interactive topbar previews: hover, keyboard focus and touch-friendly focus */
@@ -177,5 +172,6 @@ document.querySelectorAll('.filter').forEach(button=>button.addEventListener('cl
 
 
 <script src="/theme.js?v=4" defer></script>
+<!-- Same shared text-only scroll writing effect used on Home and Services. -->
 <script src="/motion.js?v=12" defer></script>
 </body></html>
