@@ -12,6 +12,30 @@
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;el.classList.remove('o13-from-top','o13-from-bottom');el.classList.add(scrollDirection==='down'?'o13-from-bottom':'o13-from-top');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-visible')));revealObserver.unobserve(el)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
   revealTargets.forEach(el=>revealObserver.observe(el));
  }else revealTargets.forEach(el=>el.classList.add('is-visible'));
+ // GSAP image-mask reveals: images uncover from the scroll direction.
+ // Load GSAP + ScrollTrigger on demand so the rest of the motion system stays independent.
+ const loadScript=(src)=>new Promise((resolve,reject)=>{const existing=[...document.scripts].find(s=>s.src===src);if(existing){if(existing.dataset.loaded==='true'){resolve();return}existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return}const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>{s.dataset.loaded='true';resolve()};s.onerror=reject;document.head.appendChild(s)});
+ const initImageMasks=()=>{
+  if(reduce||!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  const images=[...document.querySelectorAll('main img, .hero img, .hero-visual img, .project-card img, .service-card img, article img, .feature-card img')]
+   .filter(img=>!img.closest('header,nav,footer,.o13-theme-toggle')&&!img.hasAttribute('data-no-mask')&&img.getBoundingClientRect().width>40);
+  images.forEach(img=>{
+   if(img.dataset.o13MaskReady)return;
+   img.dataset.o13MaskReady='1';
+   const revealFrom=scrollDirection==='up'?'top':'bottom';
+   const startMask=revealFrom==='bottom'?'inset(100% 0% 0% 0%)':'inset(0% 0% 100% 0%)';
+   gsap.set(img,{clipPath:startMask,scale:1.055,transformOrigin:'center center',willChange:'clip-path,transform'});
+   gsap.to(img,{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.15,ease:'power3.out',
+    scrollTrigger:{trigger:img,start:'top 88%',once:true}});
+  });
+  ScrollTrigger.refresh();
+ };
+ if(!reduce&&document.querySelector('main img,.hero img,.project-card img,.service-card img,article img')){
+  loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js')
+   .then(()=>loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js'))
+   .then(initImageMasks).catch(()=>{});
+ }
  // Pointer magnetism and useful tooltips.
  document.querySelectorAll('a.btn,a.button,.btn-primary,.btn-secondary,.top-cta,.cta,button[type=submit],.filter-btn,.chip,.scope,.nav-cta').forEach(el=>{
   const label=(el.getAttribute('aria-label')||el.textContent||'').trim().replace(/\s+/g,' ').slice(0,54);
