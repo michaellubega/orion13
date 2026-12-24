@@ -136,3 +136,34 @@ html body .quick-dock a:last-child:visited{
   background:linear-gradient(135deg,#477fb8,#315f96)!important;
   box-shadow:0 5px 16px rgba(49,95,150,.24),inset 0 1px 0 rgba(255,255,255,.38)!important;
 }
+
+
+/* Quick navigation labels stay visible; the writing reveal must not hide fixed controls. */
+html body .quick-dock{
+  background:rgba(247,250,255,.94)!important;
+  border:1px solid rgba(100,139,180,.28)!important;
+  box-shadow:0 8px 30px rgba(25,52,82,.16),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(160%)!important;
+  backdrop-filter:blur(18px) saturate(160%)!important;
+}
+html body .quick-dock a{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:38px!important;
+  color:#20334a!important;
+  -webkit-text-fill-color:#20334a!important;
+  opacity:1!important;
+  visibility:visible!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+  text-decoration:none!important;
+}
+html body .quick-dock a:last-child{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+@media(max-width:480px){
+  html body .quick-dock{gap:1px!important;padding:4px!important;max-width:calc(100vw - 16px)!important}
+  html body .quick-dock a{padding:9px 10px!important;font-size:10px!important}
+}
