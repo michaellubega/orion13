@@ -14,14 +14,14 @@
   gsap.registerPlugin(ScrollTrigger);
   const selector=[
    'main img','.hero img','.hero-visual img','article img','.project-card img','.service-card img',
-   'main h1','main h2','main h3','main h4','main p','main li','main blockquote',
-   'main a:not(:has(img))','main button','main label','main .eyebrow','main .mono',
-   'main .section-heading','main .process-head','main .stat','main .service-card',
-   'main .project-card','main .feature-card','main .step','main .faq-item',
-   'main .hero-panel','main .quote-form','main .case','main .detail'
+   'h1','h2','h3','h4','p','li','blockquote',
+   'a:not(:has(img))','button','label','.eyebrow','.mono',
+   '.section-heading','.process-head','.stat','.service-card',
+   '.project-card','.feature-card','.step','.faq-item',
+   '.hero-panel','.quote-form','.case','.detail'
   ].join(',');
   const targets=[...document.querySelectorAll(selector)].filter(el=>
-   !el.closest('header,nav,footer,.o13-theme-toggle')&&!el.hasAttribute('data-no-mask')&&
+   !el.closest('.o13-theme-toggle,[aria-hidden="true"]')&&!el.hasAttribute('data-no-mask')&&
    el.getBoundingClientRect().width>20&&el.getBoundingClientRect().height>0&&
    !el.closest('[aria-hidden="true"]')
   );
