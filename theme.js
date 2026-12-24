@@ -1,13 +1,13 @@
 (function(){
- // Orion13 now uses a single, permanent light theme. Ignore old saved preferences.
- document.documentElement.dataset.theme="light";
+ const root=document.documentElement;
+ root.dataset.theme="light";
  try{localStorage.setItem("orion13-theme","light")}catch(e){}
  // Keep visible page borders in a continuous line-tracing state.
  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!reduce){
   const observed=new WeakSet();
   function addDrawOutline(el){
-   if(!(el instanceof HTMLElement)||observed.has(el)||el.closest("svg,.o13-draw-outline")||el.classList.contains("o13-theme-toggle"))return;
+   if(!(el instanceof HTMLElement)||observed.has(el)||el.closest("svg,.o13-draw-outline"))return;
    const s=getComputedStyle(el);
    const hasBorder=["Top","Right","Bottom","Left"].some(side=>parseFloat(s["border"+side+"Width"])>0&&s["border"+side+"Style"]!=="none"&&s["border"+side+"Color"]!=="rgba(0, 0, 0, 0)");
    if(!hasBorder)return;

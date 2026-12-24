@@ -4,10 +4,14 @@
  const fine=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
  root.classList.add('o13-motion-ready');
  const revealSelector='main section, main article, .hero-panel, .hero-grid, .service-card, .project-card, .feature-card, .case, .step, .quote-form, .faq-item, .process-head, .section-heading';
+ const revealTargets=[...document.querySelectorAll(revealSelector)].filter(el=>!el.closest('header,footer,nav'));
  let lastScrollY=window.scrollY,scrollDirection='down';
  addEventListener('scroll',()=>{const y=window.scrollY;if(y!==lastScrollY)scrollDirection=y>lastScrollY?'down':'up';lastScrollY=y},{passive:true});
- // GSAP clip-path masks were removed: they caused visual clipping/distortion
- // across text, images and nested UI. Keep the page content in its natural layout.
+ revealTargets.forEach((el,i)=>{el.classList.add('o13-reveal');if(i%4)el.dataset.revealDelay=String(i%4)});
+ if(!reduce&&'IntersectionObserver'in window){
+  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;el.classList.remove('o13-from-top','o13-from-bottom');el.classList.add(scrollDirection==='down'?'o13-from-bottom':'o13-from-top');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-visible')));revealObserver.unobserve(el)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+  revealTargets.forEach(el=>revealObserver.observe(el));
+ }else revealTargets.forEach(el=>el.classList.add('is-visible'));
  // Pointer magnetism and useful tooltips.
  document.querySelectorAll('a.btn,a.button,.btn-primary,.btn-secondary,.top-cta,.cta,button[type=submit],.filter-btn,.chip,.scope,.nav-cta').forEach(el=>{
   const label=(el.getAttribute('aria-label')||el.textContent||'').trim().replace(/\s+/g,' ').slice(0,54);
