@@ -8,9 +8,10 @@
  // after leaving that area; cards and sections themselves never translate.
  const writingStyle=document.createElement('style');
  writingStyle.textContent=`
-  .o13-write-word{display:inline;opacity:.07;filter:blur(2px);transition:opacity .48s ease,filter .48s ease;transition-delay:var(--o13-write-delay,0ms)}
-  .o13-write-word.o13-written{opacity:1;filter:blur(0)}
-  @media(prefers-reduced-motion:reduce){.o13-write-word{opacity:1;filter:none;transition:none}}
+  .o13-write-word{display:inline;white-space:nowrap}
+  .o13-write-char{display:inline-block;opacity:0;filter:blur(2px);clip-path:inset(0 100% 0 0);transition:opacity .16s ease,filter .2s ease,clip-path .22s ease;transition-delay:var(--o13-char-delay,0ms)}
+  .o13-write-word.o13-written .o13-write-char{opacity:1;filter:blur(0);clip-path:inset(0 0 0 0)}
+  @media(prefers-reduced-motion:reduce){.o13-write-char{opacity:1;filter:none;clip-path:none;transition:none}}
  `;
  document.head.appendChild(writingStyle);
  const blocks=new Map();
@@ -29,8 +30,14 @@
   parts.forEach(part=>{
    if(/^\\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
    const word=document.createElement('span');
-   word.className='o13-write-word';word.textContent=part;
-   word.style.setProperty('--o13-write-delay',Math.min(index*38,760)+'ms');
+   word.className='o13-write-word';
+   [...part].forEach((character,charIndex)=>{
+    const letter=document.createElement('span');
+    letter.className='o13-write-char';
+    letter.textContent=character;
+    letter.style.setProperty('--o13-char-delay',Math.min((index*90)+(charIndex*24),1500)+'ms');
+    word.appendChild(letter);
+   });
    index++;fragment.appendChild(word);
    if(!blocks.has(parent))blocks.set(parent,[]);
    blocks.get(parent).push(word);
@@ -43,9 +50,9 @@
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
    const words=blocks.get(entry.target)||[];
    if(entry.isIntersecting){
-    words.forEach((word,i)=>{word.style.setProperty('--o13-write-delay',Math.min(i*38,760)+'ms');word.classList.add('o13-written');});
+    words.forEach(word=>word.classList.add('o13-written'));
    }else{
-    words.forEach(word=>{word.style.setProperty('--o13-write-delay','0ms');word.classList.remove('o13-written');});
+    words.forEach(word=>word.classList.remove('o13-written'));
    }
   }),{threshold:0,rootMargin:'-12% 0px -12% 0px'});
   blocks.forEach((_,el)=>observer.observe(el));
