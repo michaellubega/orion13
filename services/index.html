@@ -36,6 +36,7 @@
   }
 })();
 </script>
+<link rel="stylesheet" href="/theme.css?v=1">
 </head>
 <body>
 <header class="top"><div class="topin"><a class="brand" href="/"><span class="mark">O13</span>Orion13 Technologies</a><nav class="nav" id="main-nav">
@@ -63,4 +64,5 @@
 <script>
 (()=>{const menu=document.getElementById('menu'),nav=document.getElementById('main-nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close ✕':'Menu ☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu ☰'}));const chips=[...document.querySelectorAll('.chip')];function select(name){chips.forEach(c=>{const on=c.dataset.scope===name;c.setAttribute('aria-pressed',String(on))})}chips.forEach(c=>c.addEventListener('click',()=>{const was=c.getAttribute('aria-pressed')==='true';c.setAttribute('aria-pressed',String(!was))}));document.querySelectorAll('[data-select]').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.select);document.getElementById('quote').scrollIntoView({behavior:'smooth'})}));document.getElementById('quote-form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,services=chips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.dataset.scope);const subject=encodeURIComponent('Software project quote request - Orion13 Technologies');const body=encodeURIComponent('Name: '+f.name.value+'\nEmail or WhatsApp: '+f.contact.value+'\nServices: '+(services.join(', ')||'Not specified')+'\n\nProject brief:\n'+f.brief.value);document.getElementById('form-status').textContent='Opening your email app with the quote request. Please send the prepared email to complete your request.';window.location.href='mailto:contact@orion13.us?subject='+subject+'&body='+body})})();
 </script>
+<script src="/theme.js?v=1" defer></script>
 </body></html>
