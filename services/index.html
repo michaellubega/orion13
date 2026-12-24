@@ -49,28 +49,21 @@
 }
 
 
-/* Reliable Services navigation dropdown: no animated gap, no clipped panel, clear stacking. */
+/* Services dropdown: hidden by default; shown only while its trigger is hovered/focused. */
 @media (min-width:761px){
   html body .top,html body .topin,html body .top .nav{overflow:visible!important}
   html body .top{z-index:1000!important}
   html body .top .nav{position:relative!important;z-index:1001!important}
-  html body .top .main-nav-item{position:relative!important;isolation:auto!important;z-index:1}
-  html body .top .main-nav-item:hover,
-  html body .top .main-nav-item:focus-within,
-  html body .top .main-nav-item.is-open{z-index:1002!important}
+  html body .top .main-nav-item{position:relative!important;isolation:auto!important}
   html body .top .main-nav-item>.nav-preview{
-    top:100%!important;left:0!important;z-index:1003!important;
-    display:block!important;transform:none!important;
-    opacity:0;visibility:hidden;pointer-events:none;
-    transition:opacity .14s ease,visibility .14s ease!important;
+    display:none!important;
+    position:absolute!important;top:100%!important;left:0!important;
+    z-index:1003!important;opacity:1!important;visibility:visible!important;
+    pointer-events:auto!important;transform:none!important;
   }
   html body .top .main-nav-item:hover>.nav-preview,
-  html body .top .main-nav-item:focus-within>.nav-preview,
-  html body .top .main-nav-item.is-open>.nav-preview{
-    opacity:1!important;visibility:visible!important;pointer-events:auto!important;
-  }
-  html body .top .main-nav-item>.nav-preview:before{
-    content:"";position:absolute;left:0;right:0;top:-12px;height:13px;
+  html body .top .main-nav-item:focus-within>.nav-preview{
+    display:block!important;
   }
 }
 </style>
