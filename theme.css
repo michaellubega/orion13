@@ -103,3 +103,7 @@ html:not(.o13-motion-reduced) svg rect[stroke]{
  html:not(.o13-motion-reduced) svg circle[stroke],html:not(.o13-motion-reduced) svg ellipse[stroke],
  html:not(.o13-motion-reduced) svg rect[stroke]{animation:none;stroke-dasharray:none}
 }
+
+/* Hero illustration lines loop continuously instead of ending after their first reveal. */
+.hero-line-art path{stroke-dasharray:80 1320!important;stroke-dashoffset:1400;animation:o13-hero-line-loop 7s linear infinite!important}
+@keyframes o13-hero-line-loop{to{stroke-dashoffset:-1400}}
