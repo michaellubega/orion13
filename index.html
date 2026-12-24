@@ -399,21 +399,32 @@
 })();
 </script>
 <script type="module">
-import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js').then(THREE=>{
- const host=document.querySelector('.o13-three-scene'),hero=document.querySelector('.hero-photo');
- if(!host||!hero||matchMedia('(prefers-reduced-motion: reduce)').matches||!('WebGLRenderingContext'in window))return;
- const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.setSize(host.clientWidth,host.clientHeight,false);host.appendChild(renderer.domElement);
- const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,host.clientWidth/Math.max(host.clientHeight,1),.1,100);camera.position.z=7;
- const group=new THREE.Group();scene.add(group);
- group.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,2),new THREE.MeshBasicMaterial({color:0xf0b58f,wireframe:true,transparent:true,opacity:.58})));
- const ring=new THREE.Mesh(new THREE.TorusGeometry(1.62,.012,8,120),new THREE.MeshBasicMaterial({color:0xffd9bf,transparent:true,opacity:.8}));ring.rotation.set(.9,.35,.2);group.add(ring);
- const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.42,.009,8,100),new THREE.MeshBasicMaterial({color:0xb84a24,transparent:true,opacity:.9}));ring2.rotation.set(1.25,-.5,.7);group.add(ring2);
- let visible=false,raf=0;const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};new ResizeObserver(resize).observe(host);
- function draw(t){raf=0;if(!visible||document.hidden)return;group.rotation.y=t*.00018;group.rotation.x=Math.sin(t*.00022)*.16;ring.rotation.z=t*.00012;ring2.rotation.y=-t*.0001;renderer.render(scene,camera);raf=requestAnimationFrame(draw);}
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!raf)raf=requestAnimationFrame(draw);if(!visible&&raf){cancelAnimationFrame(raf);raf=0;}}).observe(hero);resize();
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else if(!document.hidden&&visible&&!raf)raf=requestAnimationFrame(draw);});
-}).catch(()=>{});
+const host=document.querySelector('.o13-three-scene'),hero=document.querySelector('.hero-photo');
+if(host&&hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'WebGLRenderingContext'in window){
+ let started=false;
+ const loadScene=async()=>{
+  if(started)return;started=true;
+  try{
+   const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js');
+   const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.setSize(host.clientWidth,host.clientHeight,false);host.appendChild(renderer.domElement);
+   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,host.clientWidth/Math.max(host.clientHeight,1),.1,100);camera.position.z=7;
+   const group=new THREE.Group();scene.add(group);
+   group.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,2),new THREE.MeshBasicMaterial({color:0xf0b58f,wireframe:true,transparent:true,opacity:.58})));
+   const ring=new THREE.Mesh(new THREE.TorusGeometry(1.62,.012,8,120),new THREE.MeshBasicMaterial({color:0xffd9bf,transparent:true,opacity:.8}));ring.rotation.set(.9,.35,.2);group.add(ring);
+   const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.42,.009,8,100),new THREE.MeshBasicMaterial({color:0xb84a24,transparent:true,opacity:.9}));ring2.rotation.set(1.25,-.5,.7);group.add(ring2);
+   let visible=true,raf=0;
+   const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};
+   new ResizeObserver(resize).observe(host);
+   function draw(t){raf=0;if(!visible||document.hidden)return;group.rotation.y=t*.00018;group.rotation.x=Math.sin(t*.00022)*.16;ring.rotation.z=t*.00012;ring2.rotation.y=-t*.0001;renderer.render(scene,camera);raf=requestAnimationFrame(draw);}
+   const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!raf)raf=requestAnimationFrame(draw);if(!visible&&raf){cancelAnimationFrame(raf);raf=0;}});
+   visibility.observe(hero);resize();
+   document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else if(!document.hidden&&visible&&!raf)raf=requestAnimationFrame(draw);});
+  }catch(error){host.style.display='none';}
+ };
+ const loader=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){loader.disconnect();loadScene();}},{rootMargin:'160px'});
+ loader.observe(hero);
+}
 </script>
 
 </body>
