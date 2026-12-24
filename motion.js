@@ -6,42 +6,39 @@
  const revealSelector='main section, main article, .hero-panel, .hero-grid, .service-card, .project-card, .feature-card, .case, .step, .quote-form, .faq-item, .process-head, .section-heading';
  let lastScrollY=window.scrollY,scrollDirection='down';
  addEventListener('scroll',()=>{const y=window.scrollY;if(y!==lastScrollY)scrollDirection=y>lastScrollY?'down':'up';lastScrollY=y},{passive:true});
- // GSAP mask reveals for visual blocks, images AND text elements (headings, words,
- // paragraphs, links, labels, buttons and list content) throughout the site.
- const loadScript=(src)=>new Promise((resolve,reject)=>{const existing=[...document.scripts].find(s=>s.src===src);if(existing){if(existing.dataset.loaded==='true'){resolve();return}existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return}const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>{s.dataset.loaded='true';resolve()};s.onerror=reject;document.head.appendChild(s)});
+ // Safe GSAP mask reveals. Keep all content visible until it enters the viewport;
+ // never leave elements clipped after they have passed the viewport.
+ const loadScript=(src)=>new Promise((resolve,reject)=>{
+  if(src.includes('gsap.min.js')&&window.gsap){resolve();return}
+  if(src.includes('ScrollTrigger.min.js')&&window.ScrollTrigger){resolve();return}
+  const existing=[...document.scripts].find(s=>s.src===src);
+  if(existing){if(existing.dataset.loaded==='true'){resolve();return}existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return}
+  const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>{s.dataset.loaded='true';resolve()};s.onerror=reject;document.head.appendChild(s);
+ });
  const initScrollMasks=()=>{
   if(reduce||!window.gsap||!window.ScrollTrigger)return;
   gsap.registerPlugin(ScrollTrigger);
-  const selector=[
-   'main img','.hero img','.hero-visual img','article img','.project-card img','.service-card img',
-   'h1','h2','h3','h4','p','li','blockquote',
-   'a:not(:has(img))','button','label','.eyebrow','.mono',
-   '.section-heading','.process-head','.stat','.service-card',
-   '.project-card','.feature-card','.step','.faq-item',
-   '.hero-panel','.quote-form','.case','.detail'
-  ].join(',');
+  const selector='main img, h1, h2, h3, h4, p, li, blockquote, .eyebrow, .mono, button, label';
   const targets=[...document.querySelectorAll(selector)].filter(el=>
-   !el.closest('.o13-theme-toggle,[aria-hidden="true"]')&&!el.hasAttribute('data-no-mask')&&
-   el.getBoundingClientRect().width>20&&el.getBoundingClientRect().height>0&&
-   !el.closest('[aria-hidden="true"]')
+   !el.closest('.o13-theme-toggle,[aria-hidden="true"]')&&
+   !el.hasAttribute('data-no-mask')&&
+   el.getBoundingClientRect().width>20&&el.getBoundingClientRect().height>0
   );
   targets.forEach(el=>{
    if(el.dataset.o13MaskReady)return;
    el.dataset.o13MaskReady='1';
-   const maskDown='inset(100% 0% 0% 0%)';
-   const maskUp='inset(0% 0% 100% 0%)';
    const reveal=(from)=>{
-    const start=from==='up'?maskUp:maskDown;
+    const start=from==='up'?'inset(0% 0% 100% 0%)':'inset(100% 0% 0% 0%)';
     gsap.killTweensOf(el);
-    gsap.fromTo(el,{clipPath:start,webkitClipPath:start},{clipPath:'inset(0% 0% 0% 0%)',webkitClipPath:'inset(0% 0% 0% 0%)',duration:1.05,ease:'power3.inOut',overwrite:true});
+    gsap.fromTo(el,{clipPath:start,webkitClipPath:start},{
+     clipPath:'inset(0% 0% 0% 0%)',webkitClipPath:'inset(0% 0% 0% 0%)',
+     duration:1.05,ease:'power3.inOut',overwrite:true,clearProps:'clipPath,webkitClipPath'
+    });
    };
-   gsap.set(el,{clipPath:maskDown,webkitClipPath:maskDown,willChange:'clip-path'});
    ScrollTrigger.create({
-    trigger:el,start:'top 91%',end:'bottom 9%',
+    trigger:el,start:'top 91%',
     onEnter:()=>reveal('down'),
-    onEnterBack:()=>reveal('up'),
-    onLeave:()=>gsap.set(el,{clipPath:maskDown,webkitClipPath:maskDown}),
-    onLeaveBack:()=>gsap.set(el,{clipPath:maskUp,webkitClipPath:maskUp})
+    onEnterBack:()=>reveal('up')
    });
   });
   ScrollTrigger.refresh();
