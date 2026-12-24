@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Services Overview | Orion13 Technologies</title>
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/Images/logo_2.jpeg">
+<link rel="icon" href="/Images/logo_2.jpeg?v=3" type="image/jpeg"><link rel="shortcut icon" href="/Images/logo_2.jpeg?v=3" type="image/jpeg"><link rel="apple-touch-icon" href="/Images/logo_2.jpeg">
 <meta name="description" content="Explore Orion13 Technologies services: mobile applications, web platforms, desktop software, and AI automation. From discovery and design to deployment and support.">
 <link rel="canonical" href="https://orion13.us/services/">
 <meta property="og:title" content="Services Overview | Orion13 Technologies"><meta property="og:description" content="Custom software engineering across mobile, web, desktop and AI."><meta property="og:url" content="https://orion13.us/services/"><meta property="og:type" content="website">
@@ -49,36 +49,30 @@
 }
 
 
-/* Stable Services dropdown: keep the pointer path connected from trigger to panel. */
+/* Reliable Services navigation dropdown: no animated gap, no clipped panel, clear stacking. */
 @media (min-width:761px){
-  html body .top .topin,
-  html body .top .nav,
-  html body .top .main-nav-item{overflow:visible!important}
-  html body .top .nav{position:relative!important;z-index:110!important}
-  html body .top .main-nav-item{position:relative!important;isolation:auto!important}
+  html body .top,html body .topin,html body .top .nav{overflow:visible!important}
+  html body .top{z-index:1000!important}
+  html body .top .nav{position:relative!important;z-index:1001!important}
+  html body .top .main-nav-item{position:relative!important;isolation:auto!important;z-index:1}
+  html body .top .main-nav-item:hover,
+  html body .top .main-nav-item:focus-within,
+  html body .top .main-nav-item.is-open{z-index:1002!important}
   html body .top .main-nav-item>.nav-preview{
-    top:calc(100% - 1px)!important;
-    transform:none!important;
-    transform-origin:top left!important;
-    transition:opacity .16s ease,visibility .16s ease!important;
-    pointer-events:none!important;
-    z-index:999!important;
+    top:100%!important;left:0!important;z-index:1003!important;
+    display:block!important;transform:none!important;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .14s ease,visibility .14s ease!important;
   }
   html body .top .main-nav-item:hover>.nav-preview,
   html body .top .main-nav-item:focus-within>.nav-preview,
   html body .top .main-nav-item.is-open>.nav-preview{
-    opacity:1!important;
-    visibility:visible!important;
-    pointer-events:auto!important;
-    transform:none!important;
+    opacity:1!important;visibility:visible!important;pointer-events:auto!important;
   }
   html body .top .main-nav-item>.nav-preview:before{
-    content:"";
-    position:absolute;
-    left:0;right:0;top:-9px;height:10px;
+    content:"";position:absolute;left:0;right:0;top:-12px;height:13px;
   }
 }
-
 </style>
 <script>
 (function(){
@@ -117,9 +111,7 @@
 <script>
 (()=>{const menu=document.getElementById('menu'),nav=document.getElementById('main-nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close ✕':'Menu ☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu ☰'}));const chips=[...document.querySelectorAll('.chip')];function select(name){chips.forEach(c=>{const on=c.dataset.scope===name;c.setAttribute('aria-pressed',String(on))})}chips.forEach(c=>c.addEventListener('click',()=>{const was=c.getAttribute('aria-pressed')==='true';c.setAttribute('aria-pressed',String(!was))}));document.querySelectorAll('[data-select]').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.select);document.getElementById('quote').scrollIntoView({behavior:'smooth'})}));document.getElementById('quote-form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,services=chips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.dataset.scope);const subject=encodeURIComponent('Software project quote request - Orion13 Technologies');const body=encodeURIComponent('Name: '+f.name.value+'\nEmail or WhatsApp: '+f.contact.value+'\nServices: '+(services.join(', ')||'Not specified')+'\n\nProject brief:\n'+f.brief.value);document.getElementById('form-status').textContent='Opening your email app with the quote request. Please send the prepared email to complete your request.';window.location.href='mailto:contact@orion13.us?subject='+subject+'&body='+body})})();
 </script>
-<script>
-(()=>{const items=[...document.querySelectorAll("#main-nav .main-nav-item")];let timer;const close=except=>items.forEach(item=>{if(item!==except&&!item.contains(document.activeElement))item.classList.remove("is-open")});items.forEach(item=>{item.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch"){clearTimeout(timer);close(item);item.classList.add("is-open")}});item.addEventListener("pointerleave",()=>{timer=setTimeout(()=>{if(!item.contains(document.activeElement))item.classList.remove("is-open")},130)});item.addEventListener("focusin",()=>{clearTimeout(timer);close(item);item.classList.add("is-open")});item.addEventListener("focusout",()=>{setTimeout(()=>{if(!item.contains(document.activeElement))item.classList.remove("is-open")},80)})});document.addEventListener("keydown",e=>{if(e.key==="Escape"){items.forEach(item=>item.classList.remove("is-open"));document.activeElement.blur()}})})();
-</script>
+
 <script src="/motion.js?v=12" defer></script>
 <script src="/theme.js?v=4" defer></script>
 </body></html>
