@@ -6,48 +6,8 @@
  const revealSelector='main section, main article, .hero-panel, .hero-grid, .service-card, .project-card, .feature-card, .case, .step, .quote-form, .faq-item, .process-head, .section-heading';
  let lastScrollY=window.scrollY,scrollDirection='down';
  addEventListener('scroll',()=>{const y=window.scrollY;if(y!==lastScrollY)scrollDirection=y>lastScrollY?'down':'up';lastScrollY=y},{passive:true});
- // Safe GSAP mask reveals. Keep all content visible until it enters the viewport;
- // never leave elements clipped after they have passed the viewport.
- const loadScript=(src)=>new Promise((resolve,reject)=>{
-  if(src.includes('gsap.min.js')&&window.gsap){resolve();return}
-  if(src.includes('ScrollTrigger.min.js')&&window.ScrollTrigger){resolve();return}
-  const existing=[...document.scripts].find(s=>s.src===src);
-  if(existing){if(existing.dataset.loaded==='true'){resolve();return}existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return}
-  const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>{s.dataset.loaded='true';resolve()};s.onerror=reject;document.head.appendChild(s);
- });
- const initScrollMasks=()=>{
-  if(reduce||!window.gsap||!window.ScrollTrigger)return;
-  gsap.registerPlugin(ScrollTrigger);
-  const selector='main img, h1, h2, h3, h4, p, li, blockquote, .eyebrow, .mono, button, label';
-  const targets=[...document.querySelectorAll(selector)].filter(el=>
-   !el.closest('.o13-theme-toggle,[aria-hidden="true"]')&&
-   !el.hasAttribute('data-no-mask')&&
-   el.getBoundingClientRect().width>20&&el.getBoundingClientRect().height>0
-  );
-  targets.forEach(el=>{
-   if(el.dataset.o13MaskReady)return;
-   el.dataset.o13MaskReady='1';
-   const reveal=(from)=>{
-    const start=from==='up'?'inset(0% 0% 100% 0%)':'inset(100% 0% 0% 0%)';
-    gsap.killTweensOf(el);
-    gsap.fromTo(el,{clipPath:start,webkitClipPath:start},{
-     clipPath:'inset(0% 0% 0% 0%)',webkitClipPath:'inset(0% 0% 0% 0%)',
-     duration:1.05,ease:'power3.inOut',overwrite:true,clearProps:'clipPath,webkitClipPath'
-    });
-   };
-   ScrollTrigger.create({
-    trigger:el,start:'top 91%',
-    onEnter:()=>reveal('down'),
-    onEnterBack:()=>reveal('up')
-   });
-  });
-  ScrollTrigger.refresh();
- };
- if(!reduce){
-  loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js')
-   .then(()=>loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js'))
-   .then(initScrollMasks).catch(()=>{});
- }
+ // GSAP clip-path masks were removed: they caused visual clipping/distortion
+ // across text, images and nested UI. Keep the page content in its natural layout.
  // Pointer magnetism and useful tooltips.
  document.querySelectorAll('a.btn,a.button,.btn-primary,.btn-secondary,.top-cta,.cta,button[type=submit],.filter-btn,.chip,.scope,.nav-cta').forEach(el=>{
   const label=(el.getAttribute('aria-label')||el.textContent||'').trim().replace(/\s+/g,' ').slice(0,54);
