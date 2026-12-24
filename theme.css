@@ -209,3 +209,41 @@ html body .topbar .nav-preview a{visibility:visible!important}
   html body .topbar .main-nav{background:rgba(247,250,255,.98)!important}
   html body .topbar .main-nav-item>a{color:#20334a!important;-webkit-text-fill-color:#20334a!important}
 }
+
+
+/* Shared navigation contrast fixes for the Services desktop and mobile layouts. */
+html body .top .brand,
+html body .top .nav,
+html body .top .nav>a,
+html body .top .nav .main-nav-item>a,
+html body .top .nav .main-nav-item>a:link,
+html body .top .nav .main-nav-item>a:visited{
+  color:#20334a!important;
+  -webkit-text-fill-color:#20334a!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:none!important;
+}
+html body .top .nav .nav-preview{
+  background:rgba(15,25,42,.97)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  color:#f8fafc!important;
+}
+html body .top .nav .nav-preview-label{color:#b8d7ff!important;-webkit-text-fill-color:#b8d7ff!important}
+html body .top .nav .nav-preview b{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}
+html body .top .nav .nav-preview small{color:#c4cfdd!important;-webkit-text-fill-color:#c4cfdd!important;opacity:1!important}
+html body .top .nav .nav-preview p{color:#dce5f0!important;-webkit-text-fill-color:#dce5f0!important;opacity:1!important}
+html body .top .nav .nav-preview .nav-preview-all{color:#b8d7ff!important;-webkit-text-fill-color:#b8d7ff!important;opacity:1!important}
+html body header .drawer,
+html body header .drawer a,
+html body header .drawer a:link,
+html body header .drawer a:visited{
+  color:#20334a!important;
+  -webkit-text-fill-color:#20334a!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+html body header .drawer a.action{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
