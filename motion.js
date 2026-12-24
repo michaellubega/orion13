@@ -9,12 +9,14 @@
  const writingStyle=document.createElement('style');
  writingStyle.textContent=`
   .o13-write-word{display:inline;white-space:nowrap}
-  .o13-write-char{display:inline-block;opacity:0;filter:blur(2px);clip-path:inset(0 100% 0 0);transition:opacity .16s ease,filter .2s ease,clip-path .22s ease;transition-delay:var(--o13-char-delay,0ms)}
+  .o13-write-char{display:inline;opacity:0;filter:blur(1.5px);clip-path:inset(0 100% 0 0);transition:opacity .14s ease,filter .18s ease,clip-path .2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--o13-char-delay,0ms)}
   .o13-write-word.o13-written .o13-write-char{opacity:1;filter:blur(0);clip-path:inset(0 0 0 0)}
+  .o13-write-word:not(.o13-written) .o13-write-char{transition-delay:0ms}
   @media(prefers-reduced-motion:reduce){.o13-write-char{opacity:1;filter:none;clip-path:none;transition:none}}
  `;
  document.head.appendChild(writingStyle);
  const blocks=new Map();
+ const blockCharacterCounts=new Map();
  const excluded='script,style,noscript,svg,canvas,video,audio,iframe,select,option,textarea,input,button,[contenteditable="true"],[aria-hidden="true"],.o13-write-word';
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
   acceptNode(node){
@@ -26,22 +28,25 @@
  nodes.forEach(node=>{
   const parent=node.parentElement;if(!parent)return;
   const parts=node.nodeValue.split(/(\\s+)/);
-  const fragment=document.createDocumentFragment();let index=0;
+  const fragment=document.createDocumentFragment();
+  let characterOrder=blockCharacterCounts.get(parent)||0;
   parts.forEach(part=>{
    if(/^\\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
    const word=document.createElement('span');
    word.className='o13-write-word';
-   [...part].forEach((character,charIndex)=>{
+   [...part].forEach(character=>{
     const letter=document.createElement('span');
     letter.className='o13-write-char';
     letter.textContent=character;
-    letter.style.setProperty('--o13-char-delay',Math.min((index*90)+(charIndex*24),1500)+'ms');
+    letter.style.setProperty('--o13-char-delay',(characterOrder*27)+'ms');
+    characterOrder++;
     word.appendChild(letter);
    });
-   index++;fragment.appendChild(word);
+   fragment.appendChild(word);
    if(!blocks.has(parent))blocks.set(parent,[]);
    blocks.get(parent).push(word);
   });
+  blockCharacterCounts.set(parent,characterOrder);
   node.parentNode.replaceChild(fragment,node);
  });
  if(reduce||!('IntersectionObserver'in window)){
