@@ -5,13 +5,13 @@
  root.classList.add('o13-motion-ready');
  const revealSelector='main section, main article, .hero-panel, .hero-grid, .service-card, .project-card, .feature-card, .case, .step, .quote-form, .faq-item, .process-head, .section-heading';
  const revealTargets=[...document.querySelectorAll(revealSelector)].filter(el=>!el.closest('header,footer,nav'));
+ let lastScrollY=window.scrollY,scrollDirection='down';
+ addEventListener('scroll',()=>{const y=window.scrollY;if(y!==lastScrollY)scrollDirection=y>lastScrollY?'down':'up';lastScrollY=y},{passive:true});
  revealTargets.forEach((el,i)=>{el.classList.add('o13-reveal');if(i%4)el.dataset.revealDelay=String(i%4)});
  if(!reduce&&'IntersectionObserver'in window){
-  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;el.classList.remove('o13-from-top','o13-from-bottom');el.classList.add(scrollDirection==='down'?'o13-from-bottom':'o13-from-top');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-visible')));revealObserver.unobserve(el)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
   revealTargets.forEach(el=>revealObserver.observe(el));
  }else revealTargets.forEach(el=>el.classList.add('is-visible'));
- // Draw-in heading accents on first appearance.
- if(!reduce)document.querySelectorAll('h1,h2').forEach((el,i)=>{if(i<12)el.classList.add('o13-line-draw')});
  // Pointer magnetism and useful tooltips.
  document.querySelectorAll('a.btn,a.button,.btn-primary,.btn-secondary,.top-cta,.cta,button[type=submit],.filter-btn,.chip,.scope,.nav-cta').forEach(el=>{
   const label=(el.getAttribute('aria-label')||el.textContent||'').trim().replace(/\s+/g,' ').slice(0,54);
@@ -30,25 +30,5 @@
  // Native View Transitions handle route swaps; fallback exit transition for same-origin pages.
  document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(!link||reduce||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target==='_blank'||link.hasAttribute('download'))return;const url=new URL(link.href,location.href);if(url.origin!==location.origin||url.pathname===location.pathname&&url.hash)return;root.classList.add('o13-page-exit')});
  addEventListener('pageshow',()=>root.classList.remove('o13-page-exit'));
- // Line drawings animate only while the visitor is scrolling. They pause two
- // seconds after the last scroll event, resume on the next scroll, and retain
- // the two-round drawing sequence. Off-screen drawings are paused as well.
- const drawSelector='svg path[stroke],svg line[stroke],svg polyline[stroke],svg polygon[stroke],svg circle[stroke],svg ellipse[stroke],svg rect[stroke],.o13-draw-outline rect,svg [data-o13-draw]';
- if('IntersectionObserver'in window){
-  const drawings=new WeakMap(),visibleDrawings=new Set();
-  let scrollIdleTimer=null,scrolling=false;
-  const pauseAll=()=>{scrolling=false;visibleDrawings.forEach(el=>{const state=drawings.get(el);if(state&&state.animation&&!state.finished)state.animation.pause()})};
-  const startVisible=()=>{if(!scrolling||reduce)return;visibleDrawings.forEach(el=>{const state=drawings.get(el);if(!state||state.finished)return;if(!state.animation){let length=0;try{length=el.getTotalLength?el.getTotalLength():0}catch(_){}if(!length){state.finished=true;return}el.classList.add('o13-line-drawing');el.style.strokeDasharray=String(length);el.style.strokeDashoffset=String(length);state.animation=el.animate([{strokeDashoffset:length},{strokeDashoffset:0}],{duration:1700,iterations:2,easing:'cubic-bezier(.55,.05,.25,1)',fill:'forwards'});state.animation.onfinish=()=>{el.style.strokeDasharray=String(length);el.style.strokeDashoffset='0';state.finished=true;state.animation.cancel();state.animation=null}}else state.animation.play()})};
-  const onScroll=()=>{scrolling=true;startVisible();if(scrollIdleTimer)clearTimeout(scrollIdleTimer);scrollIdleTimer=setTimeout(pauseAll,2000)};
-  addEventListener('scroll',onScroll,{passive:true});
-  const drawObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const el=entry.target,state=drawings.get(el);if(!state)return;if(entry.isIntersecting){visibleDrawings.add(el);if(scrolling)startVisible()}else{visibleDrawings.delete(el);if(state.animation&&!state.finished)state.animation.pause()}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
-  const registerDrawings=root=>{
-   if(root instanceof Element&&root.matches(drawSelector)&&!drawings.has(root)){drawings.set(root,{animation:null,finished:false});if(reduce){try{const len=root.getTotalLength();root.style.strokeDasharray=String(len);root.style.strokeDashoffset='0'}catch(_){}}else drawObserver.observe(root)}
-   if(root.querySelectorAll)root.querySelectorAll(drawSelector).forEach(el=>{if(drawings.has(el))return;drawings.set(el,{animation:null,finished:false});if(reduce){try{const len=el.getTotalLength();el.style.strokeDasharray=String(len);el.style.strokeDashoffset='0'}catch(_){}}else drawObserver.observe(el)});
-  };
-  registerDrawings(document);
-  new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node instanceof Element)registerDrawings(node)}))).observe(document.documentElement,{childList:true,subtree:true});
- }else if(!reduce){
-  let idleTimer=null;const active=[];document.querySelectorAll(drawSelector).forEach(el=>{try{const len=el.getTotalLength();el.style.strokeDasharray=String(len);el.style.strokeDashoffset=String(len);const a=el.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:1700,iterations:2,fill:'forwards'});a.pause();active.push(a)}catch(_){}});addEventListener('scroll',()=>{active.forEach(a=>a.play());clearTimeout(idleTimer);idleTimer=setTimeout(()=>active.forEach(a=>a.pause()),2000)},{passive:true});
- }
+
 })();
