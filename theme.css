@@ -69,5 +69,5 @@ input,textarea,select,button{max-width:100%;font:inherit}
   h1{overflow-wrap:normal;word-break:normal}
   :where(.btn,.action,.primary-btn,.submit,.whatsapp){max-width:100%;white-space:normal;text-align:center}
   :where(.quick-dock a,.dock a){flex:0 0 auto}
-  :where(.architecture-grid,.about-facts){grid-template-columns:minmax(0,1fr)}
+  :where(.about-facts){grid-template-columns:minmax(0,1fr)}
 }
