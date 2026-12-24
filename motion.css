@@ -1,11 +1,10 @@
 /* Orion13 shared motion system */
 :root{--o13-motion-ease:cubic-bezier(.2,.75,.25,1)}
-html.o13-motion-ready .o13-reveal{opacity:0;transform:translate3d(0,22px,0);transition:opacity .72s var(--o13-motion-ease),transform .72s var(--o13-motion-ease);will-change:opacity,transform}
+html.o13-motion-ready .o13-reveal{opacity:0;transform:translate3d(0,24px,0);transition:opacity .72s var(--o13-motion-ease),transform .72s var(--o13-motion-ease);will-change:opacity,transform}
+html.o13-motion-ready .o13-reveal.o13-from-bottom{transform:translate3d(0,24px,0)}
+html.o13-motion-ready .o13-reveal.o13-from-top{transform:translate3d(0,-24px,0)}
 html.o13-motion-ready .o13-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
 .o13-reveal[data-reveal-delay="1"]{transition-delay:.08s}.o13-reveal[data-reveal-delay="2"]{transition-delay:.16s}.o13-reveal[data-reveal-delay="3"]{transition-delay:.24s}
-.o13-line-draw{position:relative}
-.o13-line-draw:after{content:"";position:absolute;left:0;bottom:-.18em;width:100%;height:2px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--accent,#97330d),var(--accent2,#b84a24),transparent);animation:o13-heading-line 1.1s var(--o13-motion-ease) .2s forwards}
-@keyframes o13-heading-line{to{transform:scaleX(1)}}
 [data-parallax-auto]{will-change:transform;transform:translate3d(0,var(--o13-parallax,0px),0)}
 .o13-magnetic{will-change:transform;transition:transform .22s var(--o13-motion-ease)}
 [data-o13-tooltip]{position:relative}
@@ -22,4 +21,4 @@ html[data-theme=dark] .o13-morph-art path{stroke:#c4b5fd}
 @keyframes o13-route-out{to{opacity:0;filter:blur(3px);transform:translateY(-5px)}}
 @keyframes o13-route-in{from{opacity:0;filter:blur(5px);transform:translateY(9px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
 html.o13-page-exit body{opacity:0;transform:translateY(-5px);filter:blur(2px);transition:opacity .18s,transform .18s,filter .18s}
-@media(prefers-reduced-motion:reduce){html.o13-motion-ready .o13-reveal{opacity:1;transform:none;transition:none}.o13-line-draw:after{animation:none;transform:scaleX(1)}.o13-magnetic{transition:none}[data-o13-tooltip]:after{display:none}.o13-loading-spinner{animation:none}.o13-morph-art{display:none}html.o13-page-exit body{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){html.o13-motion-ready .o13-reveal{opacity:1;transform:none;transition:none}.o13-magnetic{transition:none}[data-o13-tooltip]:after{display:none}.o13-loading-spinner{animation:none}.o13-morph-art{display:none}html.o13-page-exit body{opacity:1;transform:none;filter:none}}
