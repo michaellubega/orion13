@@ -80,3 +80,26 @@ html[data-theme="dark"] .phone,html[data-theme="dark"] .phone-screen{
 html[data-theme="dark"] .hero-shape,html[data-theme="dark"] .art-glow{
   opacity:.55;
 }
+
+
+/* Continuous hand-drawn line treatment across the site. */
+.o13-draw-outline{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:5}
+.o13-draw-outline rect{fill:none;stroke:var(--o13-line-draw,rgba(151,51,13,.68));stroke-width:1.15;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:76 924;animation:o13-outline-travel 5.8s linear infinite}
+html[data-theme="dark"] .o13-draw-outline rect{stroke:rgba(167,139,250,.82)}
+@keyframes o13-outline-travel{to{stroke-dashoffset:-1000}}
+html:not([data-theme="dark"]) .o13-draw-outline rect{stroke:rgba(151,51,13,.62)}
+/* Native SVG strokes keep tracing continuously rather than stopping after load. */
+html:not(.o13-motion-reduced) svg path[stroke],html:not(.o13-motion-reduced) svg line[stroke],
+html:not(.o13-motion-reduced) svg polyline[stroke],html:not(.o13-motion-reduced) svg polygon[stroke],
+html:not(.o13-motion-reduced) svg circle[stroke],html:not(.o13-motion-reduced) svg ellipse[stroke],
+html:not(.o13-motion-reduced) svg rect[stroke]{
+  stroke-dasharray:12 8;
+  animation:o13-svg-trace 4.8s linear infinite;
+}
+@keyframes o13-svg-trace{to{stroke-dashoffset:-80}}
+@media(prefers-reduced-motion:reduce){
+ .o13-draw-outline rect,html:not(.o13-motion-reduced) svg path[stroke],html:not(.o13-motion-reduced) svg line[stroke],
+ html:not(.o13-motion-reduced) svg polyline[stroke],html:not(.o13-motion-reduced) svg polygon[stroke],
+ html:not(.o13-motion-reduced) svg circle[stroke],html:not(.o13-motion-reduced) svg ellipse[stroke],
+ html:not(.o13-motion-reduced) svg rect[stroke]{animation:none;stroke-dasharray:none}
+}
