@@ -66,6 +66,23 @@ main section:last-of-type a:last-child{background:rgba(255,255,255,.07);backdrop
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.sticky,#mobile-nav-drawer,.case-filter-btn,.fixed.bottom-4 nav{background-color:rgba(250,249,251,.96)!important}}
 @media(prefers-reduced-transparency:reduce){header.sticky,#mobile-nav-drawer,.case-filter-btn,.fixed.bottom-4 nav{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:#faf9fb!important}}
 
+
+/* Enhanced mobile liquid-glass and scroll choreography */
+:root{--mobile-glass:rgba(255,255,255,.48)}
+body{background:radial-gradient(ellipse at 10% 8%,rgba(255,255,255,.98),transparent 35%),radial-gradient(ellipse at 95% 42%,rgba(184,74,36,.09),transparent 38%),#f2f0ef}
+header.sticky{background:rgba(250,249,251,.48)!important;backdrop-filter:blur(34px) saturate(210%)!important;-webkit-backdrop-filter:blur(34px) saturate(210%)!important;border-bottom:1px solid rgba(255,255,255,.9)!important;box-shadow:0 12px 34px rgba(29,30,32,.09),inset 0 1px 0 white}
+.drafting-grid-bg{background-image:radial-gradient(ellipse at 15% 8%,rgba(255,255,255,.98),transparent 48%),radial-gradient(ellipse at 95% 85%,rgba(184,74,36,.12),transparent 45%),linear-gradient(to right,rgba(216,212,206,.28) 1px,transparent 1px),linear-gradient(to bottom,rgba(216,212,206,.28) 1px,transparent 1px)!important;background-size:auto,auto,36px 36px,36px 36px!important}
+.case-study-row,.case-study-row:nth-child(even){margin:12px;border:1px solid rgba(255,255,255,.94);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.34))!important;box-shadow:0 16px 40px rgba(34,27,23,.09),inset 0 1px 0 white;backdrop-filter:blur(22px) saturate(185%);-webkit-backdrop-filter:blur(22px) saturate(185%);overflow:hidden}
+.case-study-row::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.42),transparent 45%,rgba(255,255,255,.12));}
+.case-filter-btn{background:rgba(255,255,255,.38)!important;backdrop-filter:blur(24px) saturate(200%)!important;-webkit-backdrop-filter:blur(24px) saturate(200%)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 8px 22px rgba(29,30,32,.08),inset 0 1px 0 white!important}
+.fixed.bottom-4 nav{background:rgba(22,23,25,.56)!important;backdrop-filter:blur(36px) saturate(220%)!important;-webkit-backdrop-filter:blur(36px) saturate(220%)!important;border:1px solid rgba(255,255,255,.42)!important;box-shadow:0 18px 44px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.34)!important}
+#mobile-nav-drawer{background:rgba(250,249,251,.58)!important;backdrop-filter:blur(30px) saturate(200%)!important;-webkit-backdrop-filter:blur(30px) saturate(200%)!important;border:1px solid rgba(255,255,255,.8)}
+main section:last-of-type{margin:12px;border:1px solid rgba(255,255,255,.22);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.16)}
+.o13-scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:100;background:linear-gradient(90deg,#bd512a,#f0a27c);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(189,81,42,.45);pointer-events:none}
+.reveal-mobile{opacity:0;transform:translate3d(0,48px,0) scale(.97);filter:blur(7px);transition:opacity .85s cubic-bezier(.2,.75,.25,1),transform .85s cubic-bezier(.2,.75,.25,1),filter .85s cubic-bezier(.2,.75,.25,1);will-change:opacity,transform,filter}
+.reveal-mobile.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+@media(prefers-reduced-motion:reduce){.reveal-mobile{opacity:1;transform:none;filter:none;will-change:auto}.o13-scroll-progress{display:none}}
+
 </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -112,6 +129,21 @@ main section:last-of-type a:last-child{background:rgba(255,255,255,.07);backdrop
  targets.forEach((el,i)=>{el.classList.add('reveal-mobile');el.style.transitionDelay=reduced?'0ms':Math.min(i*90,360)+'ms';});
  if(reduced||!('IntersectionObserver'in window)){targets.forEach(el=>el.classList.add('is-visible'));return;}
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.1,rootMargin:'0px 0px -35px 0px'});
+ targets.forEach(el=>observer.observe(el));
+})();
+</script>
+
+<script>
+(()=> {
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const progress=document.createElement('div');progress.className='o13-scroll-progress';document.body.appendChild(progress);
+ const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.transform='scaleX('+ (max>0?window.scrollY/max:0) +')';};
+ window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
+ const selector=document.body.classList.contains('bg-light-surface')?'.case-study-row,main section:last-of-type,footer,main>section:first-child h1,main>section:first-child p,main>section:first-child [role="group"]':'.hero-row,.filters,.case,.cta-inner,.foot';
+ const targets=[...document.querySelectorAll(selector)];
+ targets.forEach((el,i)=>{el.classList.add(document.body.classList.contains('bg-light-surface')?'reveal-mobile':'reveal');el.style.transitionDelay=reduced?'0ms':Math.min((i%4)*110,330)+'ms';});
+ if(reduced||!('IntersectionObserver'in window)){targets.forEach(el=>el.classList.add('is-visible'));return;}
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08,rootMargin:'0px 0px -8% 0px'});
  targets.forEach(el=>observer.observe(el));
 })();
 </script>
