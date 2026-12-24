@@ -30,6 +30,32 @@
  // Native View Transitions handle route swaps; fallback exit transition for same-origin pages.
  document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(!link||reduce||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target==='_blank'||link.hasAttribute('download'))return;const url=new URL(link.href,location.href);if(url.origin!==location.origin||url.pathname===location.pathname&&url.hash)return;root.classList.add('o13-page-exit')});
  addEventListener('pageshow',()=>root.classList.remove('o13-page-exit'));
- // Animate SVG line art and morph paths where supplied.
- if(!reduce)document.querySelectorAll('svg [data-o13-draw],svg path[data-o13-draw]').forEach(path=>{const len=path.getTotalLength?.();if(!len)return;path.style.strokeDasharray=String(len);path.style.strokeDashoffset=String(len);path.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:1500,easing:'cubic-bezier(.55,.05,.25,1)',fill:'forwards'})});
+ // Each line drawing starts only when its screen enters view, completes two full rounds,
+ // pauses while off-screen, then remains fully drawn.
+ const drawSelector='svg path[stroke],svg line[stroke],svg polyline[stroke],svg polygon[stroke],svg circle[stroke],svg ellipse[stroke],svg rect[stroke],.o13-draw-outline rect,svg [data-o13-draw]';
+ if('IntersectionObserver'in window){
+  const drawings=new WeakMap();
+  const drawObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   const state=drawings.get(entry.target);if(!state)return;
+   if(entry.isIntersecting&&!state.finished){
+    if(!state.animation){
+     const el=entry.target;let length=0;try{length=el.getTotalLength?el.getTotalLength():0}catch(_){}
+     if(!length){state.finished=true;return}
+     el.classList.add('o13-line-drawing');
+     el.style.strokeDasharray=String(length);
+     el.style.strokeDashoffset=String(length);
+     state.animation=el.animate([{strokeDashoffset:length},{strokeDashoffset:0}],{duration:1700,iterations:2,easing:'cubic-bezier(.55,.05,.25,1)',fill:'forwards'});
+     state.animation.onfinish=()=>{el.style.strokeDasharray=String(length);el.style.strokeDashoffset='0';state.finished=true;state.animation.cancel();state.animation=null};
+    }else state.animation.play();
+   }else if(!entry.isIntersecting&&state.animation&&!state.finished){state.animation.pause()}
+  }),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  const registerDrawings=root=>{
+   if(root instanceof Element&&root.matches(drawSelector)&&!drawings.has(root)){drawings.set(root,{animation:null,finished:false});if(reduce){try{const len=root.getTotalLength();root.style.strokeDasharray=String(len);root.style.strokeDashoffset='0'}catch(_){}}else drawObserver.observe(root)}
+   if(root.querySelectorAll)root.querySelectorAll(drawSelector).forEach(el=>{if(drawings.has(el))return;drawings.set(el,{animation:null,finished:false});if(reduce){try{const len=el.getTotalLength();el.style.strokeDasharray=String(len);el.style.strokeDashoffset='0'}catch(_){}}else drawObserver.observe(el)});
+  };
+  registerDrawings(document);
+  new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node instanceof Element)registerDrawings(node)}))).observe(document.documentElement,{childList:true,subtree:true});
+ }else if(!reduce){
+  document.querySelectorAll(drawSelector).forEach(el=>{try{const len=el.getTotalLength();el.style.strokeDasharray=String(len);el.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:1700,iterations:2,fill:'forwards'}).onfinish=()=>el.style.strokeDashoffset='0'}catch(_){}});
+ }
 })();
