@@ -123,6 +123,26 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(255,255,255,.95),transpar
 @media(max-width:800px){.navlinks{display:none}}
 @media(prefers-reduced-motion:reduce){.nav-popover,.nav-chevron,.nav-item>a,.nav-popover>a{transition:none!important}}
 
+
+/* Stabilise the two CTA buttons: prevent text-reveal spans and flex wrapping from distorting their shape. */
+html body .cta .cta-actions{display:flex!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important;flex-wrap:wrap!important;min-width:0!important}
+html body .cta .cta-actions>a{
+ display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;
+ gap:10px!important;box-sizing:border-box!important;min-height:52px!important;height:auto!important;
+ min-width:190px!important;max-width:100%!important;padding:14px 20px!important;margin:0!important;
+ border-radius:999px!important;line-height:1.25!important;font:600 13px/1.25 var(--body)!important;
+ letter-spacing:0!important;text-align:center!important;text-decoration:none!important;white-space:normal!important;
+ overflow-wrap:normal!important;word-break:normal!important;transform:none!important;filter:none!important;
+}
+html body .cta .cta-actions>a:hover{transform:translateY(-1px)!important}
+html body .cta .cta-actions .whatsapp-link{color:#20334a!important;-webkit-text-fill-color:#20334a!important;background:rgba(255,255,255,.92)!important;border:1px solid rgba(255,255,255,.96)!important;box-shadow:0 6px 18px rgba(0,0,0,.12),inset 0 1px 0 #fff!important}
+html body .cta .cta-actions .whatsapp-link svg{display:block!important;width:20px!important;height:20px!important;min-width:20px!important;flex:0 0 20px!important;overflow:visible!important}
+html body .cta .cta-actions .whatsapp-link span{display:inline!important;min-width:0!important;line-height:1.25!important;white-space:normal!important}
+@media(max-width:800px){
+ html body .cta .cta-actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important}
+ html body .cta .cta-actions>a{width:100%!important;min-width:0!important;max-width:100%!important;min-height:52px!important}
+}
+
 </style>
 <script>(function(){if(window.matchMedia('(max-width: 800px)').matches){window.location.replace('/projects/mobile.html');}})();</script>
 <link rel="stylesheet" href="/theme.css?v=7">
