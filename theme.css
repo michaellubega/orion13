@@ -71,3 +71,35 @@ input,textarea,select,button{max-width:100%;font:inherit}
   :where(.quick-dock a,.dock a){flex:0 0 auto}
   :where(.about-facts){grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Keep the three company fact values horizontal at every viewport size. */
+.about-facts,
+.about-facts .about-fact,
+.about-facts .about-fact span,
+.about-facts .about-fact strong{
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  direction:ltr!important;
+  transform:none!important;
+}
+.about-facts{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%;
+  min-width:0;
+}
+.about-facts .about-fact{min-width:0!important;max-width:none!important}
+.about-facts .about-fact strong{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+  line-height:1.4!important;
+}
+@media(max-width:760px){
+  .about-facts{grid-template-columns:minmax(0,1fr)!important}
+  .about-facts .about-fact{width:100%!important;padding:18px 20px!important}
+}
