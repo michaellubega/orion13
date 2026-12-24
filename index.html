@@ -139,7 +139,7 @@
 .hero-line-art path+path{opacity:.55;animation-delay:.55s}
 @keyframes o13-draw{to{stroke-dashoffset:0}}
 .hero-photo{position:relative;isolation:isolate;overflow:hidden;perspective:1000px}
-.hero-photo>img{transform:translate3d(0,var(--o13-parallax,0px),0) scale(1.08);will-change:transform}
+.hero-photo>img{transform:translate3d(0,var(--o13-parallax,0px),0) scale(1.08);will-change:transform}.architecture-box{transform:translate3d(0,var(--o13-parallax,0px),0);will-change:transform}
 .o13-orbit-fallback{position:absolute;z-index:2;width:clamp(110px,18vw,210px);right:5%;top:8%;opacity:.9;filter:drop-shadow(0 8px 22px #0003);pointer-events:none;animation:o13-float 7s ease-in-out infinite}
 .o13-orbit-fallback svg{display:block;width:100%;height:auto}
 .o13-three-scene{position:absolute;z-index:2;inset:0;pointer-events:none;opacity:.85;mix-blend-mode:screen}
@@ -221,7 +221,7 @@
               <span class="location-tag mono">Kampala studio · Uganda</span>
             </div>
             <div class="architecture">
-              <div class="architecture-box">
+              <div class="architecture-box" data-parallax-layer="0.24">
                 <div class="architecture-head mono"><span>System architecture // Full-stack delivery</span><span>Plan → Build → Deploy → Support</span></div>
                 <div class="architecture-grid">
                   <div class="architecture-item"><span class="mono">01 / Mobile</span><strong>Android &amp; iOS</strong></div>
@@ -391,7 +391,7 @@
  const layers=[...document.querySelectorAll('[data-parallax-layer]')];
  if(!reduce&&fine&&layers.length){let ticking=false;const update=()=>{const vh=innerHeight;layers.forEach(layer=>{const r=layer.parentElement.getBoundingClientRect();const speed=Number(layer.dataset.parallaxLayer)||.1;const y=Math.max(-24,Math.min(24,(r.top+r.height/2-vh/2)*speed*-.12));layer.style.setProperty('--o13-parallax',y.toFixed(1)+'px');});ticking=false;};addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true;}},{passive:true});addEventListener('resize',update,{passive:true});update();}
  const filters=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('.project-card[data-category]')];
- filters.forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.filter;const before=new Map(cards.map(card=>[card,card.getBoundingClientRect()]));filters.forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));cards.forEach(card=>{const cats=(card.dataset.category||'').split(/\s+/);card.hidden=f!=='all'&&!cats.includes(f);});requestAnimationFrame(()=>cards.forEach(card=>{if(card.hidden)return;const a=before.get(card),b=card.getBoundingClientRect();if(!a||reduce)return;const dx=a.left-b.left,dy=a.top-b.top;if(dx||dy)card.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:420,easing:'cubic-bezier(.2,.75,.25,1)'});else{card.classList.remove('is-filtering-in');void card.offsetWidth;card.classList.add('is-filtering-in');}}));}));
+ filters.forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.filter;const before=new Map(cards.map(card=>[card,card.getBoundingClientRect()]));filters.forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));cards.forEach(card=>{const cats=(card.dataset.category||'').split(/\s+/);card.hidden=f!=='all'&&!cats.includes(f);});requestAnimationFrame(()=>cards.forEach(card=>{if(card.hidden)return;const a=before.get(card),b=card.getBoundingClientRect();if(!a||reduce)return;const dx=a.left-b.left,dy=a.top-b.top;if(dx||dy)card.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:420,easing:'cubic-bezier(.2,.75,.25,1)'});else{card.classList.remove('is-filtering-in');void card.offsetWidth;card.classList.add('is-filtering-in');}}));},true));
  const form=document.getElementById('quote-form');
  form?.addEventListener('submit',()=>{const b=form.querySelector('button[type="submit"]');if(!b||!form.reportValidity())return;form.classList.add('is-submitting');b.innerHTML='<span class="o13-spinner" aria-hidden="true"></span>Preparing request…';b.setAttribute('aria-busy','true');});
  const hero=document.querySelector('.hero-photo'),orbit=document.querySelector('.o13-orbit-fallback');
