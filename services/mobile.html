@@ -26,6 +26,7 @@ header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1p
 @media(max-width:360px){h1{font-size:29px}.service h2{font-size:23px}.dock a{padding:9px 9px;font-size:9px}}
 </style>
 <link rel="stylesheet" href="/theme.css?v=1">
+  <link rel="stylesheet" href="../motion.css?v=1">
 </head>
 <body>
 <header>
@@ -97,5 +98,6 @@ header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1p
 (()=>{const toggle=document.getElementById('menu-toggle'),nav=document.getElementById('mobile-nav');toggle.addEventListener('click',()=>{const open=nav.hidden;nav.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.querySelector('span').textContent=open?'Close':'Menu';toggle.querySelector('.symbol').textContent=open?'close':'menu'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.querySelector('span').textContent='Menu';toggle.querySelector('.symbol').textContent='menu'}));document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('quote-brief').value='Service: '+a.dataset.service+'\n\nProject details: '}));document.getElementById('services-quote-form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const subject=encodeURIComponent('Project quote request - Orion13 Technologies');const body=encodeURIComponent('Name: '+f.name.value+'\nEmail or WhatsApp: '+f.contact.value+'\n\nService and project brief:\n'+f.brief.value);const status=document.getElementById('quote-status');status.hidden=false;status.textContent='Your email app is opening with the request prepared. Send the email to complete your enquiry.';window.location.href='mailto:contact@orion13.us?subject='+subject+'&body='+body})})();
 </script>
 <script src="/theme.js?v=1" defer></script>
+<script src="../motion.js?v=1" defer></script>
 </body>
 </html>
