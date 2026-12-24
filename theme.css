@@ -156,3 +156,10 @@ html:not([data-theme="dark"]) :is(.top-cta,.btn-primary,.cta):hover{
   box-shadow:0 14px 34px rgba(91,151,198,.22),inset 0 1px 0 #fff!important;
   border-color:rgba(255,255,255,1)!important;
 }
+
+
+/* Single-theme mode: permanently enforce the light liquid-glass palette. */
+html,html[data-theme],html:not([data-theme="dark"]){color-scheme:light!important;}
+html[data-theme="dark"]{color-scheme:light!important;}
+html[data-theme="dark"] body{background-color:#f2f8ff!important;color:var(--ink,#202938)!important;background-image:radial-gradient(ellipse at 8% 4%,rgba(190,224,255,.58) 0,transparent 38%),radial-gradient(ellipse at 92% 12%,rgba(211,232,255,.66) 0,transparent 34%),linear-gradient(145deg,#f7fbff 0%,#eef6ff 48%,#f8fbff 100%)!important;}
+.o13-theme-toggle{display:none!important;}
