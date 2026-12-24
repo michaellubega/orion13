@@ -17,6 +17,28 @@ tailwind.config={theme:{extend:{colors:{'charcoal-band':'#1D1E20','on-charcoal-b
 <style>
 .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1;overflow:hidden;white-space:nowrap;vertical-align:middle}
 [hidden]{display:none!important}.drafting-grid-bg{background-image:linear-gradient(to right,rgba(216,212,206,.35) 1px,transparent 1px),linear-gradient(to bottom,rgba(216,212,206,.35) 1px,transparent 1px);background-size:36px 36px}
+
+/* Mobile motion system */
+@keyframes o13-mobile-rise{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes o13-mobile-pulse{0%,100%{box-shadow:0 0 0 0 rgba(151,51,13,0)}50%{box-shadow:0 0 0 7px rgba(151,51,13,.08)}}
+@keyframes o13-mobile-grid{0%{background-position:0 0,0 0}100%{background-position:36px 36px,-36px -36px}}
+header{animation:o13-mobile-rise .55s ease both}
+.drafting-grid-bg{animation:o13-mobile-grid 22s linear infinite}
+.case-study-row{position:relative;overflow:hidden;transition:background-color .3s ease,transform .35s ease}
+.case-study-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#97330D;transform:scaleY(0);transform-origin:bottom;transition:transform .4s ease}
+.case-study-row:active::before{transform:scaleY(1)}
+.case-study-row h2{transition:color .25s ease,transform .25s ease}
+.case-study-row:active h2{color:#97330D;transform:translateX(3px)}
+.case-study-row a{display:inline-flex;align-items:center;gap:5px;transition:gap .25s ease,color .25s ease}
+.case-study-row a:active{gap:10px}
+.case-filter-btn{transition:transform .22s ease,background-color .22s ease,color .22s ease,box-shadow .22s ease}
+.case-filter-btn:active{transform:scale(.95)}
+#mobile-nav-drawer{animation:o13-mobile-rise .25s ease both}
+.reveal-mobile{opacity:0;transform:translate3d(0,22px,0);transition:opacity .65s cubic-bezier(.2,.75,.25,1),transform .65s cubic-bezier(.2,.75,.25,1)}
+.reveal-mobile.is-visible{opacity:1;transform:translate3d(0,0,0)}
+footer{animation:o13-mobile-rise .7s ease both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-mobile{opacity:1;transform:none}}
+
 </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -55,5 +77,16 @@ tailwind.config={theme:{extend:{colors:{'charcoal-band':'#1D1E20','on-charcoal-b
 </div>
 <script>
 (()=>{const toggle=document.getElementById('mobile-menu-toggle'),drawer=document.getElementById('mobile-nav-drawer');toggle.addEventListener('click',()=>{const opening=drawer.hasAttribute('hidden');if(opening)drawer.removeAttribute('hidden');else drawer.setAttribute('hidden','');toggle.setAttribute('aria-expanded',String(opening));});document.querySelectorAll('.mobile-nav-link').forEach(a=>a.addEventListener('click',()=>{drawer.setAttribute('hidden','');toggle.setAttribute('aria-expanded','false');}));const buttons=document.querySelectorAll('.case-filter-btn'),rows=document.querySelectorAll('.case-study-row');buttons.forEach(btn=>btn.addEventListener('click',()=>{const filter=btn.dataset.filter;buttons.forEach(b=>{const active=b===btn;b.setAttribute('aria-pressed',String(active));b.className=active?'case-filter-btn shrink-0 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-xs uppercase':'case-filter-btn shrink-0 px-4 py-2 rounded-full border border-hairline bg-white font-mono text-mono-xs uppercase';});rows.forEach(row=>{row.hidden=filter!=='all'&&!row.dataset.category.split(' ').includes(filter);});}));})();
+</script>
+
+<script>
+(()=> {
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const targets=[...document.querySelectorAll('.case-study-row, main section:last-of-type, footer')];
+ targets.forEach((el,i)=>{el.classList.add('reveal-mobile');el.style.transitionDelay=reduced?'0ms':Math.min(i*90,360)+'ms';});
+ if(reduced||!('IntersectionObserver'in window)){targets.forEach(el=>el.classList.add('is-visible'));return;}
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.1,rootMargin:'0px 0px -35px 0px'});
+ targets.forEach(el=>observer.observe(el));
+})();
 </script>
 </body></html>
