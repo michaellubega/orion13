@@ -47,6 +47,37 @@
  .main-nav-item:focus-within>.nav-preview,.main-nav-item.is-open>.nav-preview{display:block}
 }
 
+
+/* Stable Services dropdown: keep the pointer path connected from trigger to panel. */
+@media (min-width:761px){
+  html body .top .topin,
+  html body .top .nav,
+  html body .top .main-nav-item{overflow:visible!important}
+  html body .top .nav{position:relative!important;z-index:110!important}
+  html body .top .main-nav-item{position:relative!important;isolation:auto!important}
+  html body .top .main-nav-item>.nav-preview{
+    top:calc(100% - 1px)!important;
+    transform:none!important;
+    transform-origin:top left!important;
+    transition:opacity .16s ease,visibility .16s ease!important;
+    pointer-events:none!important;
+    z-index:999!important;
+  }
+  html body .top .main-nav-item:hover>.nav-preview,
+  html body .top .main-nav-item:focus-within>.nav-preview,
+  html body .top .main-nav-item.is-open>.nav-preview{
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    transform:none!important;
+  }
+  html body .top .main-nav-item>.nav-preview:before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:-9px;height:10px;
+  }
+}
+
 </style>
 <script>
 (function(){
