@@ -35,10 +35,8 @@ header{animation:o13-mobile-rise .55s ease both}
 .case-filter-btn{transition:transform .22s ease,background-color .22s ease,color .22s ease,box-shadow .22s ease}
 .case-filter-btn:active{transform:scale(.95)}
 #mobile-nav-drawer{animation:o13-mobile-rise .25s ease both}
-.reveal-mobile{opacity:0;transform:translate3d(0,22px,0);transition:opacity .65s cubic-bezier(.2,.75,.25,1),transform .65s cubic-bezier(.2,.75,.25,1)}
-.reveal-mobile.is-visible{opacity:1;transform:translate3d(0,0,0)}
 footer{animation:o13-mobile-rise .7s ease both}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-mobile{opacity:1;transform:none}}
+
 
 
 /* Mobile liquid glass: frosted header, filter capsules and floating dock */
@@ -79,10 +77,7 @@ header.sticky{background:rgba(250,249,251,.48)!important;backdrop-filter:blur(34
 .fixed.bottom-4 nav{background:rgba(22,23,25,.56)!important;backdrop-filter:blur(36px) saturate(220%)!important;-webkit-backdrop-filter:blur(36px) saturate(220%)!important;border:1px solid rgba(255,255,255,.42)!important;box-shadow:0 18px 44px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.34)!important}
 #mobile-nav-drawer{background:rgba(250,249,251,.58)!important;backdrop-filter:blur(30px) saturate(200%)!important;-webkit-backdrop-filter:blur(30px) saturate(200%)!important;border:1px solid rgba(255,255,255,.8)}
 main section:last-of-type{margin:12px;border:1px solid rgba(255,255,255,.22);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.16)}
-.o13-scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:100;background:linear-gradient(90deg,#dbeeff,#dbeeff);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(219,238,255,.45);pointer-events:none}
-.reveal-mobile{opacity:0;transform:translate3d(0,48px,0) scale(.97);filter:blur(7px);transition:opacity .85s cubic-bezier(.2,.75,.25,1),transform .85s cubic-bezier(.2,.75,.25,1),filter .85s cubic-bezier(.2,.75,.25,1);will-change:opacity,transform,filter}
-.reveal-mobile.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
-@media(prefers-reduced-motion:reduce){.reveal-mobile{opacity:1;transform:none;filter:none;will-change:auto}.o13-scroll-progress{display:none}}
+
 
 
 /* Expandable mobile navigation previews */
@@ -148,5 +143,6 @@ main section:last-of-type{margin:12px;border:1px solid rgba(255,255,255,.22);bor
 
 
 <script src="/theme.js?v=4" defer></script>
+<!-- Same shared text-only scroll writing effect used on Home and Services. -->
 <script src="/motion.js?v=12" defer></script>
 </body></html>
