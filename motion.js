@@ -4,37 +4,52 @@
  const fine=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
  root.classList.add('o13-motion-ready');
  const revealSelector='main section, main article, .hero-panel, .hero-grid, .service-card, .project-card, .feature-card, .case, .step, .quote-form, .faq-item, .process-head, .section-heading';
- const revealTargets=[...document.querySelectorAll(revealSelector)].filter(el=>!el.closest('header,footer,nav'));
  let lastScrollY=window.scrollY,scrollDirection='down';
  addEventListener('scroll',()=>{const y=window.scrollY;if(y!==lastScrollY)scrollDirection=y>lastScrollY?'down':'up';lastScrollY=y},{passive:true});
- revealTargets.forEach((el,i)=>{el.classList.add('o13-reveal');if(i%4)el.dataset.revealDelay=String(i%4)});
- if(!reduce&&'IntersectionObserver'in window){
-  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;el.classList.remove('o13-from-top','o13-from-bottom');el.classList.add(scrollDirection==='down'?'o13-from-bottom':'o13-from-top');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-visible')));revealObserver.unobserve(el)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
-  revealTargets.forEach(el=>revealObserver.observe(el));
- }else revealTargets.forEach(el=>el.classList.add('is-visible'));
- // GSAP image-mask reveals: images uncover from the scroll direction.
- // Load GSAP + ScrollTrigger on demand so the rest of the motion system stays independent.
+ // GSAP mask reveals for visual blocks, images AND text elements (headings, words,
+ // paragraphs, links, labels, buttons and list content) throughout the site.
  const loadScript=(src)=>new Promise((resolve,reject)=>{const existing=[...document.scripts].find(s=>s.src===src);if(existing){if(existing.dataset.loaded==='true'){resolve();return}existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return}const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>{s.dataset.loaded='true';resolve()};s.onerror=reject;document.head.appendChild(s)});
- const initImageMasks=()=>{
+ const initScrollMasks=()=>{
   if(reduce||!window.gsap||!window.ScrollTrigger)return;
   gsap.registerPlugin(ScrollTrigger);
-  const images=[...document.querySelectorAll('main img, .hero img, .hero-visual img, .project-card img, .service-card img, article img, .feature-card img')]
-   .filter(img=>!img.closest('header,nav,footer,.o13-theme-toggle')&&!img.hasAttribute('data-no-mask')&&img.getBoundingClientRect().width>40);
-  images.forEach(img=>{
-   if(img.dataset.o13MaskReady)return;
-   img.dataset.o13MaskReady='1';
-   const revealFrom=scrollDirection==='up'?'top':'bottom';
-   const startMask=revealFrom==='bottom'?'inset(100% 0% 0% 0%)':'inset(0% 0% 100% 0%)';
-   gsap.set(img,{clipPath:startMask,scale:1.055,transformOrigin:'center center',willChange:'clip-path,transform'});
-   gsap.to(img,{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.15,ease:'power3.out',
-    scrollTrigger:{trigger:img,start:'top 88%',once:true}});
+  const selector=[
+   'main img','.hero img','.hero-visual img','article img','.project-card img','.service-card img',
+   'main h1','main h2','main h3','main h4','main p','main li','main blockquote',
+   'main a:not(:has(img))','main button','main label','main .eyebrow','main .mono',
+   'main .section-heading','main .process-head','main .stat','main .service-card',
+   'main .project-card','main .feature-card','main .step','main .faq-item',
+   'main .hero-panel','main .quote-form','main .case','main .detail'
+  ].join(',');
+  const targets=[...document.querySelectorAll(selector)].filter(el=>
+   !el.closest('header,nav,footer,.o13-theme-toggle')&&!el.hasAttribute('data-no-mask')&&
+   el.getBoundingClientRect().width>20&&el.getBoundingClientRect().height>0&&
+   !el.closest('[aria-hidden="true"]')
+  );
+  targets.forEach(el=>{
+   if(el.dataset.o13MaskReady)return;
+   el.dataset.o13MaskReady='1';
+   const maskDown='inset(100% 0% 0% 0%)';
+   const maskUp='inset(0% 0% 100% 0%)';
+   const reveal=(from)=>{
+    const start=from==='up'?maskUp:maskDown;
+    gsap.killTweensOf(el);
+    gsap.fromTo(el,{clipPath:start,webkitClipPath:start},{clipPath:'inset(0% 0% 0% 0%)',webkitClipPath:'inset(0% 0% 0% 0%)',duration:1.05,ease:'power3.inOut',overwrite:true});
+   };
+   gsap.set(el,{clipPath:maskDown,webkitClipPath:maskDown,willChange:'clip-path'});
+   ScrollTrigger.create({
+    trigger:el,start:'top 91%',end:'bottom 9%',
+    onEnter:()=>reveal('down'),
+    onEnterBack:()=>reveal('up'),
+    onLeave:()=>gsap.set(el,{clipPath:maskDown,webkitClipPath:maskDown}),
+    onLeaveBack:()=>gsap.set(el,{clipPath:maskUp,webkitClipPath:maskUp})
+   });
   });
   ScrollTrigger.refresh();
  };
- if(!reduce&&document.querySelector('main img,.hero img,.project-card img,.service-card img,article img')){
+ if(!reduce){
   loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js')
    .then(()=>loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js'))
-   .then(initImageMasks).catch(()=>{});
+   .then(initScrollMasks).catch(()=>{});
  }
  // Pointer magnetism and useful tooltips.
  document.querySelectorAll('a.btn,a.button,.btn-primary,.btn-secondary,.top-cta,.cta,button[type=submit],.filter-btn,.chip,.scope,.nav-cta').forEach(el=>{
