@@ -8,8 +8,8 @@
  // after leaving that area; cards and sections themselves never translate.
  const writingStyle=document.createElement('style');
  writingStyle.textContent=`
-  .o13-write-word{display:inline;white-space:nowrap}
-  .o13-write-char{display:inline;opacity:0;filter:blur(1.5px);clip-path:inset(0 100% 0 0);transition:opacity .14s ease,filter .18s ease,clip-path .2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--o13-char-delay,0ms)}
+  .o13-write-word{display:inline;white-space:normal}
+  .o13-write-char{display:inline;opacity:0;filter:blur(1.5px);clip-path:inset(0 100% 0 0);transition:opacity .09s ease,filter .1s ease,clip-path .11s cubic-bezier(.2,.7,.2,1);transition-delay:var(--o13-char-delay,0ms)}
   .o13-write-word.o13-written .o13-write-char{opacity:1;filter:blur(0);clip-path:inset(0 0 0 0)}
   .o13-write-word:not(.o13-written) .o13-write-char{transition-delay:0ms}
   @media(prefers-reduced-motion:reduce){.o13-write-char{opacity:1;filter:none;clip-path:none;transition:none}}
@@ -27,18 +27,18 @@
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(node=>{
   const parent=node.parentElement;if(!parent)return;
-  const parts=node.nodeValue.split(/(\\s+)/);
+  const parts=node.nodeValue.split(/(\s+)/);
   const fragment=document.createDocumentFragment();
   let characterOrder=blockCharacterCounts.get(parent)||0;
   parts.forEach(part=>{
-   if(/^\\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
+   if(/^\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
    const word=document.createElement('span');
    word.className='o13-write-word';
    [...part].forEach(character=>{
     const letter=document.createElement('span');
     letter.className='o13-write-char';
     letter.textContent=character;
-    letter.style.setProperty('--o13-char-delay',(characterOrder*27)+'ms');
+    letter.style.setProperty('--o13-char-delay',(characterOrder*8)+'ms');
     characterOrder++;
     word.appendChild(letter);
    });
