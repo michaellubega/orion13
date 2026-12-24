@@ -17,7 +17,7 @@
  document.head.appendChild(writingStyle);
  const blocks=new Map();
  const blockCharacterCounts=new Map();
- const excluded='script,style,noscript,svg,canvas,video,audio,iframe,select,option,textarea,input,button,[contenteditable="true"],[aria-hidden="true"],.brand,.quick-dock,.about-fact strong,.o13-write-word';
+ const excluded='script,style,noscript,svg,canvas,video,audio,iframe,select,option,textarea,input,button,[contenteditable="true"],[aria-hidden="true"],.brand,.topbar,.nav-preview,.quick-dock,.about-fact strong,.o13-write-word';
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
   acceptNode(node){
    if(!node.nodeValue.trim()||!node.parentElement||node.parentElement.closest(excluded))return NodeFilter.FILTER_REJECT;
