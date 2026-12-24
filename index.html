@@ -526,40 +526,10 @@ if(host&&hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'WebGLRe
 })();
 </script>
 
-<script src="/motion.js?v=1" defer></script>
+<script src="/motion.js?v=3" defer></script>
 <script src="/theme.js?v=4" defer></script>
 
-<script id="how-work-scroll-script">
-(()=>{
- const section=document.querySelector('#how-we-work');if(!section)return;
- const walker=document.createTreeWalker(section,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
- const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- const words=[];
- nodes.forEach(node=>{
-  const fragment=document.createDocumentFragment();
-  node.nodeValue.split(/(\\s+)/).forEach(part=>{
-   if(/^\\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
-   const span=document.createElement('span');span.className='work-word';span.textContent=part;
-   fragment.appendChild(span);words.push(span);
-  });
-  node.parentNode.replaceChild(fragment,node);
- });
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced){words.forEach(word=>word.classList.add('is-written'));return;}
- let played=false;
- const write=()=>{
-  if(played)return;played=true;
-  words.forEach((word,index)=>{word.style.transitionDelay=(index*32)+'ms';});
-  requestAnimationFrame(()=>words.forEach(word=>word.classList.add('is-written')));
- };
- if('IntersectionObserver'in window){
-  const observer=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.isIntersecting)){write();observer.disconnect();}
-  },{threshold:.18});
-  observer.observe(section);
- }else write();
-})();
-</script>
+
 
 </body>
 </html>
