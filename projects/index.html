@@ -105,13 +105,41 @@ body{background:radial-gradient(ellipse at 8% 14%,rgba(255,255,255,.95),transpar
 @media(max-width:800px){.case{margin:12px;border-radius:22px}.hero{background-size:auto,auto,36px 36px,36px 36px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;will-change:auto}.o13-scroll-progress{display:none}}
 
+
+/* Interactive topbar previews: hover, keyboard focus and touch-friendly focus */
+.navlinks{gap:2px}
+.nav-item{position:relative;display:flex;align-items:stretch}
+.nav-item>a{display:flex;align-items:center;gap:7px;padding:25px 13px;border-left:1px solid var(--line);font:500 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;transition:background .22s ease,color .22s ease,box-shadow .22s ease}
+.nav-item>a:hover,.nav-item:focus-within>a{color:var(--accent);background:rgba(255,255,255,.5);box-shadow:inset 0 -2px var(--accent)}
+.nav-chevron{font:700 14px/1 var(--body);transition:transform .25s ease;color:var(--accent)}
+.nav-item:hover .nav-chevron,.nav-item:focus-within .nav-chevron{transform:rotate(180deg)}
+.nav-popover{position:absolute;top:calc(100% + 9px);left:0;width:290px;padding:13px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:rgba(250,249,251,.78);backdrop-filter:blur(30px) saturate(210%);-webkit-backdrop-filter:blur(30px) saturate(210%);box-shadow:0 24px 60px rgba(29,30,32,.17),inset 0 1px 0 white;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.98);transform-origin:top left;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.75,.25,1),visibility .22s;z-index:60}
+.nav-item:hover .nav-popover,.nav-item:focus-within .nav-popover{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.nav-popover-kicker{display:block;padding:7px 10px 10px;color:var(--accent);font:500 9px var(--mono);letter-spacing:.13em}
+.nav-popover>a:not(.nav-popover-all){display:block;padding:10px;border-radius:11px;transition:background .2s ease,transform .2s ease}
+.nav-popover>a:not(.nav-popover-all):hover,.nav-popover>a:not(.nav-popover-all):focus-visible{background:rgba(255,255,255,.78);transform:translateX(3px);outline:none}
+.nav-popover b{display:block;font:700 13px var(--body);color:var(--ink);text-transform:none;letter-spacing:0}
+.nav-popover small{display:block;margin-top:3px;color:var(--muted);font:400 11px/1.45 var(--body);text-transform:none;letter-spacing:0}
+.nav-popover-brief p{margin:2px 10px 10px;color:var(--muted);font:400 12px/1.6 var(--body)}
+.nav-popover .nav-popover-all{display:flex;align-items:center;justify-content:space-between;margin-top:7px;padding:11px 10px;border-top:1px solid rgba(120,110,103,.16);color:var(--accent);font:600 11px var(--body);text-transform:none;letter-spacing:0}
+.nav-popover .nav-popover-all:hover{gap:10px}
+@media(max-width:1050px){.nav-item>a{padding-left:9px;padding-right:9px}.nav-popover{width:270px}}
+@media(max-width:800px){.navlinks{display:none}}
+@media(prefers-reduced-motion:reduce){.nav-popover,.nav-chevron,.nav-item>a,.nav-popover>a{transition:none!important}}
+
 </style>
 <script>(function(){if(window.matchMedia('(max-width: 800px)').matches){window.location.replace('/projects/mobile.html');}})();</script>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="/"><span class="brand-mark">O13</span><span>Orion13 Technologies</span></a>
-<nav class="navlinks" aria-label="Primary navigation"><a href="/services/">Services</a><a href="/projects/" aria-current="page">Projects</a><a href="/tools/">Free Tools</a><a href="/#about">About</a><a href="/#faqs">FAQs</a></nav>
+<nav class="navlinks" aria-label="Primary navigation">
+<div class="nav-item"><a href="/services/" aria-haspopup="true">Services <span class="nav-chevron">⌄</span></a><div class="nav-popover"><span class="nav-popover-kicker">WHAT WE BUILD</span><a href="/services/#mobile-apps"><b>Mobile applications</b><small>Android &amp; iOS apps for business and education</small></a><a href="/services/#web-platforms"><b>Web platforms</b><small>Websites, portals, dashboards and PWAs</small></a><a href="/services/#desktop-software"><b>Desktop software</b><small>Windows, macOS and Linux applications</small></a><a href="/services/#ai-automation"><b>AI &amp; automation</b><small>Chatbots and intelligent workflows</small></a><a class="nav-popover-all" href="/services/">Explore all services <span>↗</span></a></div></div>
+<div class="nav-item"><a href="/projects/" aria-current="page" aria-haspopup="true">Projects <span class="nav-chevron">⌄</span></a><div class="nav-popover"><span class="nav-popover-kicker">SELECTED WORK</span><a href="/projects/#schoolnet"><b>SchoolNet</b><small>School management platform</small></a><a href="/projects/#livelearn"><b>LiveLearn</b><small>Live online science classrooms</small></a><a href="/projects/#orion13-tools"><b>Orion13 Tools</b><small>Free browser-based utilities</small></a><a href="/projects/#chaza"><b>ChazaApp</b><small>Nearby businesses, products and services</small></a><a class="nav-popover-all" href="/projects/">View all projects <span>↗</span></a></div></div>
+<div class="nav-item"><a href="/tools/" aria-haspopup="true">Free Tools <span class="nav-chevron">⌄</span></a><div class="nav-popover"><span class="nav-popover-kicker">ORION13 TOOLS</span><a href="/tools/"><b>Document tools</b><small>PDF and document utilities</small></a><a href="/tools/"><b>Image tools</b><small>Compress and convert images</small></a><a href="/tools/"><b>Calculators</b><small>Quick everyday calculations</small></a><a href="/tools/"><b>Text &amp; developer tools</b><small>Formatting and productivity helpers</small></a><a class="nav-popover-all" href="/tools/">Explore free tools <span>↗</span></a></div></div>
+<div class="nav-item"><a href="/#about" aria-haspopup="true">About <span class="nav-chevron">⌄</span></a><div class="nav-popover nav-popover-brief"><span class="nav-popover-kicker">ABOUT ORION13</span><p>We design and build practical software for businesses, schools and institutions across Uganda and East Africa.</p><a class="nav-popover-all" href="/#about">Meet the company <span>↗</span></a></div></div>
+<div class="nav-item"><a href="/#faqs" aria-haspopup="true">FAQs <span class="nav-chevron">⌄</span></a><div class="nav-popover nav-popover-brief"><span class="nav-popover-kicker">QUICK ANSWERS</span><a href="/#faqs"><b>What does Orion13 do?</b><small>Our software and engineering services</small></a><a href="/#faqs"><b>Where do we operate?</b><small>Uganda and across East Africa</small></a><a href="/#faqs"><b>How do I request a quote?</b><small>Start a project conversation</small></a><a class="nav-popover-all" href="/#faqs">Read all FAQs <span>↗</span></a></div></div>
+</nav>
 <a class="quote" href="/#quote">Request a quote →</a>
 </div></header>
 <main id="top">
