@@ -190,6 +190,34 @@
 @media(prefers-reduced-motion:reduce){.how-work-section .work-word{color:inherit!important;transition:none!important}}
 </style>
 
+
+<style id="orion13-project-grid-fix">
+/* Keep the five project cards balanced: three on the first row, two centered below. */
+@media (min-width:1001px){
+  #projects .projects-grid{grid-template-columns:repeat(6,minmax(0,1fr));}
+  #projects .projects-grid>.project-card{grid-column:span 2;min-width:0;}
+  #projects .projects-grid>.project-card:nth-child(4){grid-column:2 / span 2;}
+  #projects .projects-grid>.project-card:nth-child(5){grid-column:4 / span 2;}
+}
+@media (min-width:641px) and (max-width:1000px){
+  #projects .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #projects .projects-grid>.project-card:nth-child(5){grid-column:1 / -1;width:calc(50% - 7px);justify-self:center;}
+}
+@media (max-width:640px){
+  #projects .projects-grid{grid-template-columns:1fr;}
+  #projects .projects-grid>.project-card{grid-column:auto;width:auto;justify-self:stretch;}
+}
+#projects .project-card--dark{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  background:linear-gradient(145deg,rgba(219,238,255,.96),rgba(255,255,255,.96));
+  color:var(--ink);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 14px 34px rgba(57,119,173,.12),inset 0 1px 0 #fff;
+}
+#projects .project-card--dark p{color:var(--muted);}
+#projects .project-card--dark .project-foot{color:var(--blue);border-color:rgba(57,119,173,.2);}
+#projects .project-card--dark .mono{color:var(--blue);}
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
