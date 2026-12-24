@@ -138,3 +138,14 @@ html:not([data-theme="dark"]) :is(.service-card,.project-card,.detail,.contact,.
   border-color:rgba(255,255,255,.9)!important;
   box-shadow:0 18px 55px rgba(82,125,171,.10),inset 0 1px 0 rgba(255,255,255,.92);
 }
+
+
+/* Keep the mobile theme switch clear of the floating WhatsApp action. */
+@media(max-width:760px){
+  .o13-theme-toggle{
+    top:auto!important;
+    right:auto!important;
+    left:12px!important;
+    bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
