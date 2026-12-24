@@ -30,3 +30,7 @@
 
 /* Single permanent light theme */
 html{color-scheme:light!important}
+
+/* Keep the light page background, but preserve the dark band behind its light text. */
+html body .about-band{background:#1d1e20!important;color:#e7ded3!important}
+html body .about-band :is(h1,h2,h3,p,span,strong,small){color:inherit}
