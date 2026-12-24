@@ -14,10 +14,10 @@
    const r=el.getBoundingClientRect();if(r.width<18||r.height<12)return;
    if(s.position==="static")el.style.position="relative";
    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-   svg.setAttribute("class","o13-draw-outline");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");svg.setAttribute("preserveAspectRatio","none");
+   svg.setAttribute("class","o13-draw-outline");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");svg.setAttribute("preserveAspectRatio","none");svg.style.cssText="position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;pointer-events:none;z-index:2";
    const rect=document.createElementNS("http://www.w3.org/2000/svg","rect");
    const inset=.7, radius=Math.max(0,parseFloat(s.borderTopLeftRadius)||0);
-   rect.setAttribute("x",inset);rect.setAttribute("y",inset);rect.setAttribute("width",Math.max(0,r.width-1.4));rect.setAttribute("height",Math.max(0,r.height-1.4));rect.setAttribute("rx",Math.max(0,radius-inset));rect.setAttribute("pathLength","1000");
+   rect.setAttribute("x",inset);rect.setAttribute("y",inset);rect.setAttribute("width",Math.max(0,r.width-1.4));rect.setAttribute("height",Math.max(0,r.height-1.4));rect.setAttribute("rx",Math.max(0,radius-inset));rect.setAttribute("pathLength","1000");rect.setAttribute("fill","none");rect.setAttribute("stroke","rgba(116,151,190,.42)");rect.setAttribute("stroke-width","1.2");rect.setAttribute("stroke-dasharray","1000");rect.setAttribute("stroke-dashoffset","0");
    svg.appendChild(rect);el.appendChild(svg);observed.add(el);
    if("ResizeObserver" in window){new ResizeObserver(entries=>{for(const entry of entries){const b=entry.contentRect;rect.setAttribute("width",Math.max(0,b.width-1.4));rect.setAttribute("height",Math.max(0,b.height-1.4));}}).observe(el)}
   }
