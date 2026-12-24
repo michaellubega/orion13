@@ -167,3 +167,45 @@ html body .quick-dock a:last-child{
   html body .quick-dock{gap:1px!important;padding:4px!important;max-width:calc(100vw - 16px)!important}
   html body .quick-dock a{padding:9px 10px!important;font-size:10px!important}
 }
+
+
+/* Navigation readability: keep header labels outside the scroll-writing effect and
+   give the glass header and dropdowns explicit, contrasting text/surfaces. */
+html body .topbar,
+html body .topbar .topbar-inner,
+html body .topbar .main-nav{
+  color:#20334a!important;
+}
+html body .topbar .main-nav-item>a,
+html body .topbar .main-nav-item>a:link,
+html body .topbar .main-nav-item>a:visited,
+html body .topbar .main-nav-item>a .nav-chevron{
+  color:#20334a!important;
+  -webkit-text-fill-color:#20334a!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:none!important;
+}
+html body .topbar .nav-preview{
+  background:rgba(15,25,42,.97)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  box-shadow:0 22px 55px rgba(12,25,44,.28),inset 0 1px 0 rgba(255,255,255,.1)!important;
+  color:#f8fafc!important;
+  opacity:0;
+  visibility:hidden;
+}
+html body .topbar .main-nav-item:hover .nav-preview,
+html body .topbar .main-nav-item:focus-within .nav-preview{
+  opacity:1!important;
+  visibility:visible!important;
+}
+html body .topbar .nav-preview .nav-preview-label{color:#b8d7ff!important;-webkit-text-fill-color:#b8d7ff!important}
+html body .topbar .nav-preview b{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}
+html body .topbar .nav-preview small{color:#c4cfdd!important;-webkit-text-fill-color:#c4cfdd!important;opacity:1!important}
+html body .topbar .nav-preview p{color:#dce5f0!important;-webkit-text-fill-color:#dce5f0!important;opacity:1!important}
+html body .topbar .nav-preview .nav-preview-all{color:#b8d7ff!important;-webkit-text-fill-color:#b8d7ff!important;opacity:1!important}
+html body .topbar .nav-preview a{visibility:visible!important}
+@media(max-width:1000px){
+  html body .topbar .main-nav{background:rgba(247,250,255,.98)!important}
+  html body .topbar .main-nav-item>a{color:#20334a!important;-webkit-text-fill-color:#20334a!important}
+}
