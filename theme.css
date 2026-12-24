@@ -105,3 +105,36 @@ html[data-theme="dark"] :is(.service-card,.project-card,.detail,.contact,.hero-p
 html[data-theme="dark"] :is(.topbar,.top,header,.site-header,.main-nav,.nav,.drawer,.dock,.nav-preview,.o13-theme-toggle){background:rgba(10,15,26,.68)!important;border-color:rgba(211,222,255,.17)!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(.topbar,.top,header,.site-header,.main-nav,.nav,.drawer,.dock,.nav-preview,.o13-theme-toggle){background:rgba(245,247,255,.94)!important}html[data-theme="dark"] :is(.topbar,.top,header,.site-header,.main-nav,.nav,.drawer,.dock,.nav-preview,.o13-theme-toggle){background:rgba(13,18,29,.96)!important}}
 @media(prefers-reduced-motion:reduce){:is(.service-card,.project-card,.detail,.contact,.feature-card,.benefit-card,.role-card,.demo-card,.step-card,.goal-card,.stat-card,.content-card,.info-card){transition:none}}
+
+
+/* Light theme: cool ice-blue atmosphere beneath the liquid-glass surfaces. */
+html:not([data-theme="dark"]){
+  color-scheme:light;
+  --o13-liquid-surface:rgba(255,255,255,.58);
+  --o13-liquid-surface-strong:rgba(255,255,255,.74);
+  --o13-liquid-edge:rgba(255,255,255,.86);
+  --o13-liquid-highlight:rgba(255,255,255,.88);
+  --o13-liquid-shadow:0 18px 55px rgba(76,116,160,.11),inset 0 1px 0 rgba(255,255,255,.82);
+}
+html:not([data-theme="dark"]) body{
+  background-color:#f2f8ff!important;
+  background-image:
+    radial-gradient(ellipse at 8% 4%,rgba(190,224,255,.58) 0,transparent 38%),
+    radial-gradient(ellipse at 92% 12%,rgba(211,232,255,.66) 0,transparent 34%),
+    radial-gradient(ellipse at 52% 58%,rgba(226,240,255,.48) 0,transparent 48%),
+    linear-gradient(145deg,#f7fbff 0%,#eef6ff 48%,#f8fbff 100%)!important;
+  background-attachment:fixed;
+}
+html:not([data-theme="dark"]) :is(.hero,.section,.quote,.quote-section,.projects-section,.service-intro,.process,.about-band){
+  background-color:transparent;
+}
+html:not([data-theme="dark"]) :is(.topbar,.top,header,.site-header,.main-nav,.nav,.drawer,.dock,.nav-preview,.o13-theme-toggle){
+  background:rgba(255,255,255,.58)!important;
+  border-color:rgba(255,255,255,.84)!important;
+  box-shadow:0 16px 48px rgba(91,133,179,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+html:not([data-theme="dark"]) :is(.service-card,.project-card,.detail,.contact,.hero-panel,.feature-card,.benefit-card,.role-card,.demo-card,.step-card,.goal-card,.stat-card,.content-card,.info-card,.faq-item,.platform-row,.index a){
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(239,247,255,.62))!important;
+  border-color:rgba(255,255,255,.9)!important;
+  box-shadow:0 18px 55px rgba(82,125,171,.10),inset 0 1px 0 rgba(255,255,255,.92);
+}
