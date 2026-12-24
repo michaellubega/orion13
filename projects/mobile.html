@@ -83,6 +83,19 @@ main section:last-of-type{margin:12px;border:1px solid rgba(255,255,255,.22);bor
 .reveal-mobile.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
 @media(prefers-reduced-motion:reduce){.reveal-mobile{opacity:1;transform:none;filter:none;will-change:auto}.o13-scroll-progress{display:none}}
 
+
+/* Expandable mobile navigation previews */
+.mobile-nav-group{background:rgba(255,255,255,.24);border-bottom:1px solid rgba(130,115,105,.12)}
+.mobile-nav-group summary{display:flex;align-items:center;justify-content:space-between;padding:16px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;list-style:none}
+.mobile-nav-group summary::-webkit-details-marker{display:none}
+.mobile-nav-group summary span{color:#97330D;font:500 17px var(--body);transition:transform .2s ease}
+.mobile-nav-group[open] summary span{transform:rotate(45deg)}
+.mobile-nav-group>a{display:block;margin:2px 10px;padding:11px 12px;border-radius:10px;background:rgba(255,255,255,.42);font:600 13px var(--body);text-transform:none;letter-spacing:0}
+.mobile-nav-group>a small{display:block;margin-top:3px;color:#655c59;font:400 11px var(--body)}
+.mobile-nav-group>p{margin:0 16px 10px;color:#655c59;font:400 12px/1.6 var(--body)}
+.mobile-nav-group>a.mobile-nav-all{color:#97330D;background:rgba(255,255,255,.62);font-size:11px}
+.mobile-nav-group>a:active{transform:scale(.985)}
+
 </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -93,7 +106,13 @@ main section:last-of-type{margin:12px;border:1px solid rgba(255,255,255,.22);bor
 <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" class="col-span-4 px-4 py-4 bg-light-primary text-light-on-primary flex items-center justify-center gap-1 font-mono text-mono-xs uppercase"><span>Menu</span><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
 </div>
 <nav id="mobile-nav-drawer" hidden aria-label="Mobile navigation" class="bg-light-surface border-t border-hairline divide-y divide-hairline">
-<a href="/" class="mobile-nav-link block px-4 py-4 font-mono text-mono-xs uppercase">Home</a><a href="/services/" class="mobile-nav-link block px-4 py-4 font-mono text-mono-xs uppercase">Services</a><a href="#top" aria-current="page" class="mobile-nav-link block px-4 py-4 bg-light-surface-container-low font-mono text-mono-xs uppercase text-light-primary">Projects</a><a href="/#quote" class="mobile-nav-link block px-4 py-4 bg-light-primary text-light-on-primary font-mono text-mono-xs uppercase">Request a project quote</a>
+<a href="/" class="mobile-nav-link block px-4 py-4 font-mono text-mono-xs uppercase">Home</a>
+<details class="mobile-nav-group"><summary>Services <span>＋</span></summary><a href="/services/#mobile-apps">Mobile applications <small>Android &amp; iOS apps</small></a><a href="/services/#web-platforms">Web platforms <small>Websites, portals and dashboards</small></a><a href="/services/#desktop-software">Desktop software <small>Windows, macOS and Linux</small></a><a href="/services/#ai-automation">AI &amp; automation <small>Chatbots and workflows</small></a><a class="mobile-nav-all" href="/services/">Explore all services ↗</a></details>
+<details class="mobile-nav-group" open><summary>Projects <span>＋</span></summary><a href="#schoolnet">SchoolNet <small>School management platform</small></a><a href="#livelearn">LiveLearn <small>Live online classrooms</small></a><a href="#orion13-tools">Orion13 Tools <small>Free browser utilities</small></a><a href="#chaza">ChazaApp <small>Nearby businesses and products</small></a><a class="mobile-nav-all" href="/projects/">View all projects ↗</a></details>
+<details class="mobile-nav-group"><summary>Free Tools <span>＋</span></summary><a href="/tools/">Document tools <small>PDF and document utilities</small></a><a href="/tools/">Image tools <small>Compress and convert images</small></a><a href="/tools/">Calculators <small>Everyday calculations</small></a><a href="/tools/">Text &amp; developer tools <small>Formatting and productivity</small></a><a class="mobile-nav-all" href="/tools/">Explore free tools ↗</a></details>
+<details class="mobile-nav-group"><summary>About <span>＋</span></summary><p>Practical software for businesses, schools and institutions across Uganda and East Africa.</p><a class="mobile-nav-all" href="/#about">About Orion13 ↗</a></details>
+<details class="mobile-nav-group"><summary>FAQs <span>＋</span></summary><a href="/#faqs">What does Orion13 do?</a><a href="/#faqs">Where do we operate?</a><a href="/#faqs">How do I request a quote?</a><a class="mobile-nav-all" href="/#faqs">Read all FAQs ↗</a></details>
+<a href="/#quote" class="mobile-nav-link block px-4 py-4 bg-light-primary text-light-on-primary font-mono text-mono-xs uppercase">Request a project quote</a>
 </nav></header>
 <main id="top" class="flex-1">
 <section class="w-full drafting-grid-bg border-b border-hairline px-4 py-8"><div class="flex flex-col gap-4">
