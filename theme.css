@@ -103,3 +103,36 @@ input,textarea,select,button{max-width:100%;font:inherit}
   .about-facts{grid-template-columns:minmax(0,1fr)!important}
   .about-facts .about-fact{width:100%!important;padding:18px 20px!important}
 }
+
+
+/* Floating bottom navigation: keep every label high-contrast on the glass capsule. */
+html body .quick-dock{
+  color:#20334a!important;
+  background:rgba(239,247,255,.88)!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 14px 38px rgba(39,78,120,.22),inset 0 1px 0 rgba(255,255,255,.98)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%)!important;
+  backdrop-filter:blur(24px) saturate(180%)!important;
+  isolation:isolate;
+}
+html body .quick-dock a,
+html body .quick-dock a:link,
+html body .quick-dock a:visited{
+  color:#20334a!important;
+  opacity:1!important;
+  text-shadow:none!important;
+  mix-blend-mode:normal!important;
+  -webkit-text-fill-color:#20334a!important;
+}
+html body .quick-dock a:hover{
+  color:#10243b!important;
+  background:rgba(194,221,250,.72)!important;
+}
+html body .quick-dock a:last-child,
+html body .quick-dock a:last-child:link,
+html body .quick-dock a:last-child:visited{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:linear-gradient(135deg,#477fb8,#315f96)!important;
+  box-shadow:0 5px 16px rgba(49,95,150,.24),inset 0 1px 0 rgba(255,255,255,.38)!important;
+}
