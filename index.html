@@ -164,6 +164,41 @@
 @media(hover:none),(prefers-reduced-motion:reduce){.btn[data-magnetic],.top-cta[data-magnetic],.text-link[data-magnetic],.project-foot[data-magnetic]{transform:none!important}.hero-photo>img{transform:scale(1.04)}.hero-line-art path{animation:none;stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.project-card.is-filtering-in{animation:none;opacity:1;transform:none}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
 
+
+/* Mobile hamburger drawer: restore absolute drawer positioning and expose each submenu for touch. */
+@media(max-width:1000px){
+  html body header.topbar nav.main-nav{
+    position:absolute!important;top:72px!important;left:0!important;right:0!important;
+    display:none!important;flex-direction:column!important;align-items:stretch!important;
+    width:100%!important;max-height:calc(100dvh - 72px);overflow-y:auto!important;
+    padding:10px 16px 22px!important;background:#f8fafc!important;
+    border-top:1px solid #dbe3ec!important;box-shadow:0 18px 36px rgba(15,30,50,.16)!important;
+    z-index:130!important;
+  }
+  html body header.topbar nav.main-nav.open{display:flex!important}
+  html body header.topbar .main-nav-item{display:block!important;width:100%!important}
+  html body header.topbar .main-nav-item>a{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    width:100%!important;padding:15px 8px!important;color:#142338!important;
+    -webkit-text-fill-color:#142338!important;border-bottom:1px solid #dce5ef!important;
+  }
+  html body header.topbar .main-nav-item>.nav-preview{
+    position:static!important;display:block!important;width:100%!important;
+    max-width:none!important;margin:0 0 8px!important;padding:8px!important;
+    opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+    transform:none!important;background:#101d30!important;border-radius:0 0 12px 12px!important;
+    box-shadow:none!important;
+  }
+  html body header.topbar .main-nav-item>.nav-preview>a,
+  html body header.topbar .main-nav-item>.nav-preview>a b,
+  html body header.topbar .main-nav-item>.nav-preview>a small,
+  html body header.topbar .main-nav-item>.nav-preview p{
+    visibility:visible!important;opacity:1!important;
+  }
+}
+@media(max-width:640px){
+  html body header.topbar nav.main-nav{top:58px!important;max-height:calc(100dvh - 58px)}
+}
 </style>
 <link rel="stylesheet" href="/theme.css?v=7">
   <link rel="stylesheet" href="/motion.css?v=2">
