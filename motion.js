@@ -19,6 +19,8 @@
   if(fine&&!reduce){el.classList.add('o13-magnetic');el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='translate3d('+(x*7).toFixed(1)+'px,'+(y*5).toFixed(1)+'px,0)'});el.addEventListener('pointerleave',()=>{el.style.transform=''})}
  });
  // Scroll-driven parallax layers, throttled to one update per frame.
+ // Promote hero artwork and decorative depth layers into parallax layers automatically.
+ document.querySelectorAll('.hero-photo img,.hero-visual,.architecture-box,.hero-art,.hero-shape,.art-orbit,.hero-grid>.hero-copy,.hero-grid>.hero-art').forEach((el,i)=>{if(!el.hasAttribute('data-parallax-layer')&&!el.hasAttribute('data-parallax-auto'))el.dataset.parallaxAuto=i%2?'.10':'.16'});
  const parallaxTargets=[...document.querySelectorAll('[data-parallax-layer],[data-parallax-auto]')];
  if(!reduce&&fine&&parallaxTargets.length){let queued=false;const update=()=>{const vh=innerHeight;parallaxTargets.forEach(el=>{const r=el.parentElement.getBoundingClientRect();const speed=Number(el.dataset.parallaxLayer||el.dataset.parallaxAuto)||.12;const offset=Math.max(-34,Math.min(34,(r.top+r.height/2-vh/2)*speed*-.1));el.style.setProperty('--o13-parallax',offset.toFixed(1)+'px')});queued=false};const request=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});update()}
  // Form feedback: show a real spinner while the form's submit handler runs.
