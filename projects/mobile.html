@@ -92,6 +92,20 @@ main section:last-of-type{margin:12px;border:1px solid rgba(255,255,255,.22);bor
 .mobile-nav-group>a.mobile-nav-all{color:#3977ad;background:rgba(255,255,255,.62);font-size:11px}
 .mobile-nav-group>a:active{transform:scale(.985)}
 
+
+/* Keep mobile CTA links aligned and undistorted by the shared text-writing effect. */
+html body section.bg-charcoal-band a[href="/#quote"],
+html body section.bg-charcoal-band a[href^="https://wa.me/"]{
+ display:flex!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;
+ gap:10px!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:54px!important;
+ height:auto!important;padding:15px 20px!important;margin:0!important;border-radius:999px!important;
+ line-height:1.25!important;font-size:14px!important;font-weight:700!important;text-align:center!important;
+ white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
+ transform:none!important;filter:none!important;text-decoration:none!important;
+}
+html body section.bg-charcoal-band a[href^="https://wa.me/"] svg{display:block!important;width:20px!important;height:20px!important;min-width:20px!important;flex:0 0 20px!important}
+html body section.bg-charcoal-band a[href^="https://wa.me/"] .o13-write-word{white-space:normal!important}
+
 </style>
 <link rel="stylesheet" href="/theme.css?v=7">
   <link rel="stylesheet" href="/motion.css?v=2">\n<style>\n/* Projects mobile: explicit contrast for the header, WhatsApp action and fixed dock. */\nhtml body .projects-mobile-brand{display:flex!important;align-items:center!important;gap:10px!important;color:#20334a!important;-webkit-text-fill-color:#20334a!important;opacity:1!important;visibility:visible!important;min-width:0!important}\nhtml body .projects-mobile-brand img{display:block!important;width:38px!important;height:38px!important;max-width:38px!important;object-fit:contain!important;border-radius:9px!important;flex:0 0 38px!important}\nhtml body .projects-mobile-brand span{color:#20334a!important;-webkit-text-fill-color:#20334a!important;font-size:17px!important;font-weight:800!important;line-height:1.15!important}\nhtml body .mobile-nav-group{background:rgba(255,255,255,.96)!important;color:#20334a!important}\nhtml body .mobile-nav-group summary{color:#20334a!important;-webkit-text-fill-color:#20334a!important;font-weight:700!important}\nhtml body .mobile-nav-group>a{color:#20334a!important;-webkit-text-fill-color:#20334a!important;background:rgba(235,244,255,.92)!important;opacity:1!important}\nhtml body .mobile-nav-group>a small,html body .mobile-nav-group>p{color:#53677e!important;-webkit-text-fill-color:#53677e!important;opacity:1!important}\nhtml body .mobile-nav-group>a.mobile-nav-all{color:#174b7e!important;-webkit-text-fill-color:#174b7e!important}\nhtml body .fixed.bottom-4 nav{background:rgba(247,250,255,.97)!important;border:1px solid rgba(100,139,180,.32)!important;box-shadow:0 12px 34px rgba(25,52,82,.2),inset 0 1px 0 #fff!important;backdrop-filter:blur(24px) saturate(180%)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;isolation:isolate}\nhtml body .fixed.bottom-4 nav a{display:inline-flex!important;align-items:center!important;justify-content:center!important;color:#20334a!important;-webkit-text-fill-color:#20334a!important;opacity:1!important;visibility:visible!important;font-weight:700!important;text-shadow:none!important;min-height:38px!important}\nhtml body .fixed.bottom-4 nav a:last-child{background:rgba(190,222,255,.9)!important;color:#174b7e!important;-webkit-text-fill-color:#174b7e!important;border:1px solid rgba(99,157,215,.28)!important}\nhtml body .projects-whatsapp-icon{width:20px!important;height:20px!important;flex:0 0 20px!important;color:#20a85a!important}\n@media(max-width:380px){html body .projects-mobile-brand span{font-size:15px!important}html body .fixed.bottom-4 nav{gap:2px!important}html body .fixed.bottom-4 nav a{padding-left:9px!important;padding-right:9px!important;font-size:8px!important}}\n</style>
