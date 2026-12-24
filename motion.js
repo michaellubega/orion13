@@ -9,15 +9,15 @@
  const writingStyle=document.createElement('style');
  writingStyle.textContent=`
   .o13-write-word{display:inline;white-space:normal}
-  .o13-write-char{display:inline;opacity:0;filter:blur(1.5px);clip-path:inset(0 100% 0 0);transition:opacity .09s ease,filter .1s ease,clip-path .11s cubic-bezier(.2,.7,.2,1);transition-delay:var(--o13-char-delay,0ms)}
-  .o13-write-word.o13-written .o13-write-char{opacity:1;filter:blur(0);clip-path:inset(0 0 0 0)}
+  .o13-write-char{display:inline;opacity:0;transition:opacity .055s ease;transition-delay:var(--o13-char-delay,0ms)}
+  .o13-write-word.o13-written .o13-write-char{opacity:1}
   .o13-write-word:not(.o13-written) .o13-write-char{transition-delay:0ms}
-  @media(prefers-reduced-motion:reduce){.o13-write-char{opacity:1;filter:none;clip-path:none;transition:none}}
+  @media(prefers-reduced-motion:reduce){.o13-write-char{opacity:1;transition:none}}
  `;
  document.head.appendChild(writingStyle);
  const blocks=new Map();
  const blockCharacterCounts=new Map();
- const excluded='script,style,noscript,svg,canvas,video,audio,iframe,select,option,textarea,input,button,[contenteditable="true"],[aria-hidden="true"],.o13-write-word';
+ const excluded='script,style,noscript,svg,canvas,video,audio,iframe,select,option,textarea,input,button,[contenteditable="true"],[aria-hidden="true"],.about-fact strong,.o13-write-word';
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
   acceptNode(node){
    if(!node.nodeValue.trim()||!node.parentElement||node.parentElement.closest(excluded))return NodeFilter.FILTER_REJECT;
@@ -38,7 +38,7 @@
     const letter=document.createElement('span');
     letter.className='o13-write-char';
     letter.textContent=character;
-    letter.style.setProperty('--o13-char-delay',(characterOrder*8)+'ms');
+    letter.style.setProperty('--o13-char-delay',(characterOrder*3)+'ms');
     characterOrder++;
     word.appendChild(letter);
    });
