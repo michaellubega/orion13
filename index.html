@@ -215,6 +215,36 @@
 .topbar .brand-name{display:inline-block!important;visibility:visible!important;opacity:1!important;color:#17283b!important;-webkit-text-fill-color:#17283b!important;font:700 clamp(14px,1.35vw,18px)/1.15 var(--display)!important;letter-spacing:-.025em;white-space:nowrap!important;overflow:visible!important}
 @media(max-width:640px){.topbar .brand{gap:8px!important;padding:8px 10px!important}.topbar .brand-logo{flex-basis:32px!important;width:32px!important;height:32px!important;max-width:32px!important}.topbar .brand-name{font-size:clamp(13px,3.6vw,16px)!important}}
 </style>
+
+<style id="home-topbar-maximum-contrast">
+/* Home header: force every navigation label and dropdown text to render clearly. */
+html body header.topbar,html body header.topbar .topbar-inner{color:#20334a!important;opacity:1!important;visibility:visible!important}
+html body header.topbar .brand,html body header.topbar .brand-name,html body header.topbar .region{color:#20334a!important;-webkit-text-fill-color:#20334a!important;opacity:1!important;visibility:visible!important}
+html body header.topbar nav.main-nav{display:flex!important;align-items:stretch!important;visibility:visible!important;opacity:1!important}
+html body header.topbar nav.main-nav>.main-nav-item>a,
+html body header.topbar nav.main-nav>.main-nav-item>a:link,
+html body header.topbar nav.main-nav>.main-nav-item>a:visited,
+html body header.topbar nav.main-nav>.main-nav-item>a span,
+html body header.topbar nav.main-nav>.main-nav-item>a .nav-chevron{color:#172b43!important;-webkit-text-fill-color:#172b43!important;opacity:1!important;visibility:visible!important;text-shadow:none!important;font-weight:700!important}
+html body header.topbar nav.main-nav>.main-nav-item>a:hover,
+html body header.topbar nav.main-nav>.main-nav-item>a:focus-visible{background:rgba(190,218,246,.48)!important;color:#10243b!important;-webkit-text-fill-color:#10243b!important}
+html body header.topbar .nav-preview{background:#101d30!important;background-color:#101d30!important;border:1px solid rgba(190,215,244,.38)!important;border-radius:0 0 16px 16px!important;box-shadow:0 24px 64px rgba(9,20,38,.34),inset 0 1px 0 rgba(255,255,255,.12)!important;color:#f8fbff!important;opacity:0;visibility:hidden;pointer-events:none;backdrop-filter:blur(26px) saturate(150%)!important;-webkit-backdrop-filter:blur(26px) saturate(150%)!important}
+html body header.topbar .main-nav-item:hover>.nav-preview,
+html body header.topbar .main-nav-item:focus-within>.nav-preview{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+html body header.topbar .nav-preview,
+html body header.topbar .nav-preview *{text-shadow:none!important;mix-blend-mode:normal!important;opacity:1!important}
+html body header.topbar .nav-preview .nav-preview-label{display:block!important;color:#9dccff!important;-webkit-text-fill-color:#9dccff!important;font-weight:700!important;visibility:visible!important}
+html body header.topbar .nav-preview>a,
+html body header.topbar .nav-preview>a:link,
+html body header.topbar .nav-preview>a:visited{display:block!important;background:transparent!important;color:#f7faff!important;-webkit-text-fill-color:#f7faff!important;visibility:visible!important;text-decoration:none!important}
+html body header.topbar .nav-preview>a b{display:block!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:14px!important;font-weight:700!important;line-height:1.4!important;visibility:visible!important}
+html body header.topbar .nav-preview>a small{display:block!important;color:#d5e1f0!important;-webkit-text-fill-color:#d5e1f0!important;font-size:12px!important;line-height:1.5!important;visibility:visible!important}
+html body header.topbar .nav-preview p{color:#e0e9f5!important;-webkit-text-fill-color:#e0e9f5!important;visibility:visible!important}
+html body header.topbar .nav-preview .nav-preview-all{display:block!important;color:#a9d4ff!important;-webkit-text-fill-color:#a9d4ff!important;border-top:1px solid rgba(210,228,250,.22)!important;font-weight:700!important}
+html body header.topbar .nav-preview>a:hover,html body header.topbar .nav-preview>a:focus-visible{background:rgba(164,204,250,.16)!important}
+html body header.topbar .main-nav-item>.nav-preview .nav-preview-all:hover{color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media(max-width:1000px){html body header.topbar nav.main-nav{display:none!important}html body header.topbar nav.main-nav.open{display:flex!important}html body header.topbar nav.main-nav>.main-nav-item>a{justify-content:flex-start!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
