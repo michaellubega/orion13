@@ -57,7 +57,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="/theme.css?v=4">
+<link rel="stylesheet" href="/theme.css?v=5">
 </head>
 <body>
 <header class="top"><div class="topin"><a class="brand" href="/"><span class="mark">O13</span>Orion13 Technologies</a><nav class="nav" id="main-nav">
@@ -88,6 +88,6 @@
 <script>
 (()=>{const items=[...document.querySelectorAll("#main-nav .main-nav-item")];let timer;const close=except=>items.forEach(item=>{if(item!==except&&!item.contains(document.activeElement))item.classList.remove("is-open")});items.forEach(item=>{item.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch"){clearTimeout(timer);close(item);item.classList.add("is-open")}});item.addEventListener("pointerleave",()=>{timer=setTimeout(()=>{if(!item.contains(document.activeElement))item.classList.remove("is-open")},130)});item.addEventListener("focusin",()=>{clearTimeout(timer);close(item);item.classList.add("is-open")});item.addEventListener("focusout",()=>{setTimeout(()=>{if(!item.contains(document.activeElement))item.classList.remove("is-open")},80)})});document.addEventListener("keydown",e=>{if(e.key==="Escape"){items.forEach(item=>item.classList.remove("is-open"));document.activeElement.blur()}})})();
 </script>
-<script src="/motion.js?v=6" defer></script>
+<script src="/motion.js?v=7" defer></script>
 <script src="/theme.js?v=3" defer></script>
 </body></html>
