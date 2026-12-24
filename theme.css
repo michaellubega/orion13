@@ -34,3 +34,40 @@ html{color-scheme:light!important}
 /* Keep the light page background, but preserve the dark band behind its light text. */
 html body .about-band{background:#1d1e20!important;color:#e7ded3!important}
 html body .about-band :is(h1,h2,h3,p,span,strong,small){color:inherit}
+
+
+/* Responsive safety layer — keeps every Orion13 page inside the device viewport. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;min-width:0}
+img,svg,video,canvas,iframe{max-width:100%}
+img,video,canvas{height:auto}
+input,textarea,select,button{max-width:100%;font:inherit}
+@media(max-width:1024px){
+  :where(main,section,article,header,footer,nav,form,.wrap,.container,.topbar-inner,.topin,.nav,.hero-grid,.hero-panel,.about-top,.quote-layout,.quote-grid,.cta-inner,.case,.details,.services-grid,.projects-grid){min-width:0}
+  :where(.wrap,.container){width:calc(100% - 32px);max-width:100%}
+}
+@media(max-width:760px){
+  html,body{width:100%;overflow-x:hidden}
+  body{background-attachment:scroll!important}
+  main,section,header,footer{max-width:100%;min-width:0}
+  :where(h1,h2,h3,p,a,button,small,strong,label,span){overflow-wrap:break-word}
+  :where(.hero-panel,.hero-grid,.about-top,.quote-layout,.quote-grid,.case,.details,.services-grid,.projects-grid,.field-grid,.steps,.services article,.service-grid,.cta-inner){grid-template-columns:minmax(0,1fr)!important}
+  :where(.hero-panel,.hero-grid,.about-top,.quote-layout,.quote-grid,.case,.details,.services-grid,.projects-grid,.field-grid,.steps,.services article,.service-grid,.cta-inner){width:100%;max-width:100%}
+  :where(.hero-left,.hero-copy,.hero-intro,.hero-visual,.case-intro,.detail,.faq-column,.quote-column,.service-intro,.about-main,.about-standard){min-width:0;max-width:100%}
+  :where(.hero-photo,.hero-visual img){max-width:100%}
+  :where(.filters,.chips,.scope-options,.actions,.buttons,.form-actions,.footer-links,.footlinks){max-width:100%;flex-wrap:wrap}
+  :where(.filters,.dock,.quick-dock,.dock-wrap){max-width:calc(100vw - 16px)}
+  :where(.dock,.quick-dock){overflow-x:auto;overscroll-behavior-x:contain}
+  :where(.quote-form,form){width:100%;max-width:100%;min-width:0}
+  :where(input,textarea,select){width:100%;min-width:0}
+  :where(.field-grid,.fields){grid-template-columns:minmax(0,1fr)!important}
+  :where(.topbar-inner,.topin){width:100%;max-width:100%}
+  :where(.main-nav,.nav,.drawer,#main-nav,#mobile-nav-drawer){max-width:100%;min-width:0}
+}
+@media(max-width:480px){
+  :where(.wrap,.container){width:calc(100% - 28px);padding-left:0;padding-right:0}
+  h1{overflow-wrap:normal;word-break:normal}
+  :where(.btn,.action,.primary-btn,.submit,.whatsapp){max-width:100%;white-space:normal;text-align:center}
+  :where(.quick-dock a,.dock a){flex:0 0 auto}
+  :where(.architecture-grid,.about-facts){grid-template-columns:minmax(0,1fr)}
+}
