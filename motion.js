@@ -63,6 +63,15 @@
   blocks.forEach((_,el)=>observer.observe(el));
  }
 
+ // Keep the facts readable in a soft light tone, then bring them to full contrast as they enter the viewport.
+ const facts=document.querySelector('.about-facts');
+ if(facts&&'IntersectionObserver'in window){
+  const factsObserver=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>facts.classList.toggle('is-clear',entry.isIntersecting));
+  },{threshold:0.18,rootMargin:'-8% 0px -8% 0px'});
+  factsObserver.observe(facts);
+ }else if(facts){facts.classList.add('is-clear');}
+
  // Subtle pointer response for controls only; no scroll-based card movement.
  document.querySelectorAll('a.btn,a.button,.btn-primary,.btn-secondary,.top-cta,button[type=submit],.filter-btn,.chip,.scope,.nav-cta').forEach(el=>{
   const label=(el.getAttribute('aria-label')||el.textContent||'').trim().replace(/\\s+/g,' ').slice(0,54);
