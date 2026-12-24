@@ -31,3 +31,52 @@ html[data-theme="dark"] .mark,html[data-theme="dark"] .brand-mark{background:#24
 html[data-theme="dark"] .o13-theme-toggle{background:rgba(18,24,38,.76);color:#f1edff;border-color:rgba(220,230,255,.2);box-shadow:0 12px 38px rgba(0,0,0,.35)}
 @media(max-width:760px){.o13-theme-toggle{top:auto;bottom:82px;right:12px;padding:10px 12px}.o13-theme-toggle .o13-theme-label{display:none}}
 @media(prefers-reduced-motion:reduce){.o13-theme-toggle{transition:none}}
+
+
+/* Shared dark-surface support for standalone product pages (SchoolNet, Kabox, and future site sections). */
+html[data-theme="dark"]{
+  --text:#edf1f8;--text-muted:#a8b1c2;--surface:#141923;--surface-2:#1a2230;
+  --border:rgba(190,202,224,.16);--primary:#a78bfa;--background:#0b0d12;
+}
+html[data-theme="dark"] body{
+  background-color:#0b0d12!important;color:#edf1f8!important;
+}
+html[data-theme="dark"] main,
+html[data-theme="dark"] section{color:inherit}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,html[data-theme="dark"] strong,html[data-theme="dark"] label{
+  color:#edf1f8;
+}
+html[data-theme="dark"] p,html[data-theme="dark"] li,html[data-theme="dark"] small{
+  color:#b9c3d5;
+}
+html[data-theme="dark"] .site-header,html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] .site-nav,html[data-theme="dark"] .nav,
+html[data-theme="dark"] .header-inner,html[data-theme="dark"] .footer-inner{
+  background:rgba(10,13,20,.76)!important;color:#edf1f8!important;
+  border-color:rgba(210,220,245,.16)!important;
+  backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+}
+html[data-theme="dark"] .section-card,html[data-theme="dark"] .feature-card,
+html[data-theme="dark"] .benefit-card,html[data-theme="dark"] .role-card,
+html[data-theme="dark"] .demo-card,html[data-theme="dark"] .faq-item,
+html[data-theme="dark"] .step-card,html[data-theme="dark"] .goal-card,
+html[data-theme="dark"] .savings-card,html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .content-card,html[data-theme="dark"] .info-card{
+  background:rgba(20,25,35,.88)!important;color:#edf1f8!important;
+  border-color:rgba(190,202,224,.16)!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{
+  background:#0d121c!important;color:#edf1f8!important;border-color:rgba(190,202,224,.2)!important;
+}
+html[data-theme="dark"] a{color:#c4b5fd}
+html[data-theme="dark"] .btn,html[data-theme="dark"] button{
+  border-color:rgba(190,202,224,.2);
+}
+html[data-theme="dark"] .phone,html[data-theme="dark"] .phone-screen{
+  background:#101722!important;color:#edf1f8!important;border-color:rgba(190,202,224,.2)!important;
+}
+html[data-theme="dark"] .hero-shape,html[data-theme="dark"] .art-glow{
+  opacity:.55;
+}
