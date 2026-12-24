@@ -12,6 +12,43 @@
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;el.classList.remove('o13-from-top','o13-from-bottom');el.classList.add(scrollDirection==='down'?'o13-from-bottom':'o13-from-top');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-visible')));revealObserver.unobserve(el)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
   revealTargets.forEach(el=>revealObserver.observe(el));
  }else revealTargets.forEach(el=>el.classList.add('is-visible'));
+ // Site-wide word-writing effect: words reveal in place, without moving the page or text.
+ const writingStyle=document.createElement('style');
+ writingStyle.textContent=`
+  .o13-write-word{display:inline;opacity:.12;filter:blur(1.5px);transition:opacity .42s ease,filter .42s ease;transition-delay:var(--o13-write-delay,0ms)}
+  .o13-write-word.o13-written{opacity:1;filter:blur(0)}
+  @media(prefers-reduced-motion:reduce){.o13-write-word{opacity:1;filter:none;transition:none}}
+ `;
+ document.head.appendChild(writingStyle);
+ const writingBlocks=new Map();
+ const excluded='script,style,noscript,svg,canvas,video,audio,iframe,select,option,textarea,input,button,[contenteditable="true"],[aria-hidden="true"],.o13-write-word';
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+  acceptNode(node){
+   if(!node.nodeValue.trim()||node.parentElement.closest(excluded))return NodeFilter.FILTER_REJECT;
+   return NodeFilter.FILTER_ACCEPT;
+  }
+ });
+ const textNodes=[];while(walker.nextNode())textNodes.push(walker.currentNode);
+ textNodes.forEach(node=>{
+  const parent=node.parentElement;if(!parent)return;
+  const parts=node.nodeValue.split(/(\\s+)/);const fragment=document.createDocumentFragment();let count=0;
+  parts.forEach(part=>{
+   if(/^\\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
+   const word=document.createElement('span');word.className='o13-write-word';word.textContent=part;
+   word.style.setProperty('--o13-write-delay',Math.min(count*34,680)+'ms');count++;fragment.appendChild(word);
+   if(!writingBlocks.has(parent))writingBlocks.set(parent,[]);
+   writingBlocks.get(parent).push(word);
+  });
+  node.parentNode.replaceChild(fragment,node);
+ });
+ const writeBlock=el=>{(writingBlocks.get(el)||[]).forEach(word=>word.classList.add('o13-written'));};
+ if(reduce||!('IntersectionObserver'in window)){writingBlocks.forEach((_,el)=>writeBlock(el));}
+ else{
+  const writer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){writeBlock(entry.target);writer.unobserve(entry.target);}
+  }),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+  writingBlocks.forEach((_,el)=>writer.observe(el));
+ }
  // Pointer magnetism and useful tooltips.
  document.querySelectorAll('a.btn,a.button,.btn-primary,.btn-secondary,.top-cta,.cta,button[type=submit],.filter-btn,.chip,.scope,.nav-cta').forEach(el=>{
   const label=(el.getAttribute('aria-label')||el.textContent||'').trim().replace(/\s+/g,' ').slice(0,54);
