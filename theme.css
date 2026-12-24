@@ -247,3 +247,10 @@ html body header .drawer a.action{
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
+
+/* Services floating bottom navigation: readable labels on a light glass pill. */
+html body .dock,html body .dock-wrap .dock{display:flex!important;align-items:center!important;gap:4px!important;padding:5px!important;background:rgba(255,255,255,.9)!important;border:1px solid rgba(255,255,255,.98)!important;border-radius:999px!important;box-shadow:0 14px 38px rgba(49,83,125,.2),inset 0 1px 0 #fff!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;isolation:isolate}
+html body .dock a,html body .dock a:link,html body .dock a:visited{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;padding:10px 14px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#20334a!important;-webkit-text-fill-color:#20334a!important;font-weight:700!important;font-size:10px!important;line-height:1!important;letter-spacing:.035em!important;text-decoration:none!important;text-shadow:none!important;opacity:1!important;visibility:visible!important;white-space:nowrap!important}
+html body .dock a:hover,html body .dock a:focus-visible{background:rgba(67,130,202,.12)!important;color:#123c68!important;-webkit-text-fill-color:#123c68!important}
+html body .dock a.get,html body .dock a:last-child,html body .dock a.get:link,html body .dock a:last-child:link,html body .dock a.get:visited,html body .dock a:last-child:visited{background:rgba(190,222,255,.82)!important;color:#174b7e!important;-webkit-text-fill-color:#174b7e!important;border:1px solid rgba(99,157,215,.25)!important}
+@media(max-width:420px){html body .dock{gap:1px!important;padding:4px!important;max-width:calc(100vw - 16px)!important}html body .dock a{padding:9px 10px!important;font-size:9px!important}}
