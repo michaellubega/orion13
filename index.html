@@ -242,6 +242,27 @@ html body header.topbar .nav-preview .nav-preview-all{display:block!important;co
 html body header.topbar .nav-preview>a:hover,html body header.topbar .nav-preview>a:focus-visible{background:rgba(164,204,250,.16)!important}
 html body header.topbar .main-nav-item>.nav-preview .nav-preview-all:hover{color:#fff!important;-webkit-text-fill-color:#fff!important}
 @media(max-width:1000px){html body header.topbar nav.main-nav{display:none!important}html body header.topbar nav.main-nav.open{display:flex!important}html body header.topbar nav.main-nav>.main-nav-item>a{justify-content:flex-start!important}}
+
+/* Stable dropdown hit-area: remove the translated hover gap that caused menus to flicker/close. */
+html body header.topbar{position:relative!important;z-index:100!important;overflow:visible!important}
+html body header.topbar nav.main-nav{position:relative!important;z-index:101!important;overflow:visible!important}
+html body header.topbar .main-nav-item{position:relative!important}
+html body header.topbar .main-nav-item>.nav-preview{
+  top:calc(100% - 1px)!important;
+  transform:none!important;
+  transition:opacity .18s ease,visibility .18s ease!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  z-index:120!important;
+}
+html body header.topbar .main-nav-item:hover>.nav-preview,
+html body header.topbar .main-nav-item:focus-within>.nav-preview{
+  transform:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
 </style>
 </head>
 <body>
