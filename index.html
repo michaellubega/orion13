@@ -232,14 +232,16 @@ html body #faqs .faq-item>p{
   html body .quote-section .quote-column{width:100%;padding:30px 0 36px!important}
 }
 
-/* Mobile navigation: dropdowns behave as compact, tap-controlled accordions. */
+/* Mobile navigation: fixed to the viewport directly below the sticky header. */
 @media(max-width:1000px){
   html body header.topbar nav.main-nav{
-    position:absolute!important;left:0!important;right:0!important;
-    display:none!important;flex-direction:column!important;align-items:stretch!important;
-    max-height:calc(100dvh - 58px)!important;overflow-x:hidden!important;overflow-y:auto!important;
-    overscroll-behavior:contain!important;padding:6px 16px 18px!important;
-    background:#f8fafc!important;z-index:140!important;
+    position:fixed!important;top:72px!important;left:0!important;right:0!important;
+    width:100%!important;margin:0!important;display:none!important;
+    flex-direction:column!important;align-items:stretch!important;
+    max-height:calc(100dvh - 72px)!important;overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior:contain!important;padding:8px 16px 18px!important;
+    background:#f8fafc!important;border-top:1px solid #dce5ef!important;
+    box-shadow:0 16px 30px rgba(15,23,42,.14)!important;z-index:140!important;
   }
   html body header.topbar nav.main-nav.open{display:flex!important}
   html body header.topbar nav.main-nav>.main-nav-item{display:block!important;width:100%!important}
@@ -263,9 +265,10 @@ html body #faqs .faq-item>p{
   html body header.topbar nav.main-nav>.main-nav-item.is-submenu-open>a .nav-chevron{transform:rotate(180deg)!important}
 }
 @media(max-width:640px){
-  html body header.topbar nav.main-nav{top:58px!important;max-height:calc(100dvh - 58px)!important}
+  html body header.topbar nav.main-nav{
+    top:64px!important;max-height:calc(100dvh - 64px)!important;
+  }
 }
-
 </style>
 <link rel="stylesheet" href="/theme.css?v=7">
   <link rel="stylesheet" href="/motion.css?v=2">
