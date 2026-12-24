@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Services Overview | Orion13 Technologies</title>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/Images/logo_2.jpeg">
 <meta name="description" content="Explore Orion13 Technologies services: mobile applications, web platforms, desktop software, and AI automation.">
 <link rel="canonical" href="https://orion13.us/services/">
 <meta name="theme-color" content="#faf9fb">
@@ -25,8 +26,8 @@ header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1p
 @media(min-width:761px){body{max-width:520px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);box-shadow:0 0 45px #0000000a}.dock-wrap{left:50%}}
 @media(max-width:360px){h1{font-size:29px}.service h2{font-size:23px}.dock a{padding:9px 9px;font-size:9px}}
 </style>
-<link rel="stylesheet" href="/theme.css?v=6">
-  <link rel="stylesheet" href="../motion.css?v=1">
+<link rel="stylesheet" href="/theme.css?v=7">
+  <link rel="stylesheet" href="/motion.css?v=2">
 </head>
 <body>
 <header>
@@ -97,7 +98,7 @@ header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1p
 <script>
 (()=>{const toggle=document.getElementById('menu-toggle'),nav=document.getElementById('mobile-nav');toggle.addEventListener('click',()=>{const open=nav.hidden;nav.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.querySelector('span').textContent=open?'Close':'Menu';toggle.querySelector('.symbol').textContent=open?'close':'menu'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.querySelector('span').textContent='Menu';toggle.querySelector('.symbol').textContent='menu'}));document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('quote-brief').value='Service: '+a.dataset.service+'\n\nProject details: '}));document.getElementById('services-quote-form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const subject=encodeURIComponent('Project quote request - Orion13 Technologies');const body=encodeURIComponent('Name: '+f.name.value+'\nEmail or WhatsApp: '+f.contact.value+'\n\nService and project brief:\n'+f.brief.value);const status=document.getElementById('quote-status');status.hidden=false;status.textContent='Your email app is opening with the request prepared. Send the email to complete your enquiry.';window.location.href='mailto:contact@orion13.us?subject='+subject+'&body='+body})})();
 </script>
-<script src="/theme.js?v=1" defer></script>
-<script src="../motion.js?v=7" defer></script>
+<script src="/theme.js?v=4" defer></script>
+<script src="/motion.js?v=12" defer></script>
 </body>
 </html>
