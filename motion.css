@@ -12,10 +12,10 @@ html.o13-motion-ready .o13-reveal.is-visible{opacity:1;transform:translate3d(0,0
 [data-o13-tooltip]:hover:after,[data-o13-tooltip]:focus-visible:after{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .o13-loading-spinner{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:o13-spinner-rotate .7s linear infinite}
 @keyframes o13-spinner-rotate{to{transform:rotate(360deg)}}
-input[type=checkbox],input[type=radio]{accent-color:var(--accent,#97330d)}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent,#eaf4ff)}
 [role=switch]{transition:background .2s,box-shadow .2s}
 .o13-morph-art{position:absolute;z-index:1;width:clamp(110px,17vw,210px);height:auto;right:8%;top:12%;overflow:visible;pointer-events:none;opacity:.62;filter:drop-shadow(0 10px 25px rgba(0,0,0,.18))}
-.o13-morph-art path{fill:none;stroke:var(--o13-morph-stroke,#e8b99c);stroke-width:1.5;stroke-dasharray:8 5;vector-effect:non-scaling-stroke}
+.o13-morph-art path{fill:none;stroke:var(--o13-morph-stroke,#dbeeff);stroke-width:1.5;stroke-dasharray:8 5;vector-effect:non-scaling-stroke}
 html[data-theme=dark] .o13-morph-art path{stroke:#c4b5fd}
 @supports (view-transition-name:root){@view-transition{navigation:auto}::view-transition-old(root){animation:o13-route-out .18s ease both}::view-transition-new(root){animation:o13-route-in .34s var(--o13-motion-ease) both}}
 @keyframes o13-route-out{to{opacity:0;filter:blur(3px);transform:translateY(-5px)}}
